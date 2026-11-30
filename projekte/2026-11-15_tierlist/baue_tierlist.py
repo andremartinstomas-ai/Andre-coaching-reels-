@@ -134,6 +134,14 @@ def baue(name, reihe, vorher, titel, unterzeile, endtext, caption, tags):
     zoom = [1.18, 1.28]
     for key in reihe:
         marken[key] = [t, None]
+        if key == "pause" and name in STANDBILD_ENDE:  # neutraler Blick statt Lacher (André, 2026-11-30)
+            d_ = sum(s1 - s0 for teil_, a_, e_ in PASS["pause"]
+                     for s0, s1 in sprechbereiche(str(P / f"roh/teil_{teil_}.mov"), a_, e_))
+            segs.append({"quelle": "../roh/teil_1.mov", "start": 12.12, "ende": round(12.12 + d_, 2), "ton": False,
+                         "standbild": True, "zoom": 1.18, "fokus_x": 0.05, "fokus_y": 0.2})
+            t += d_
+            marken[key][1] = t
+            continue
         for teil, a, e in PASS[key]:
             for s0, s1 in sprechbereiche(str(P / f"roh/teil_{teil}.mov"), a, e):
                 ton = key != "pause"
@@ -199,6 +207,7 @@ def baue(name, reihe, vorher, titel, unterzeile, endtext, caption, tags):
 
 
 FUSSNOTE = "Gerankt nach Nachhaltigkeit, nicht nach Wirkung"
+STANDBILD_ENDE = {"02_tierlist_teil2"}
 REGLER_DAUER = 5.5
 REGLER_TEXT = "Gut zu wissen:\nSchlaf & Stress sind nicht\nimmer die Ursache.\nEher ein *Lautstärkeregler*,\nwie laut Schmerz wird."
 REGLER_AUSSAGE = {

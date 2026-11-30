@@ -199,21 +199,11 @@
     },
     {
       "quelle": "../roh/teil_1.mov",
-      "start": 12.1,
-      "ende": 13.02,
+      "start": 12.12,
+      "ende": 15.74,
       "ton": false,
-      "transkript": "../transkripte/teil_1.json",
+      "standbild": true,
       "zoom": 1.18,
-      "fokus_x": 0.05,
-      "fokus_y": 0.2
-    },
-    {
-      "quelle": "../roh/teil_1.mov",
-      "start": 13.2,
-      "ende": 15.9,
-      "ton": false,
-      "transkript": "../transkripte/teil_1.json",
-      "zoom": 1.28,
       "fokus_x": 0.05,
       "fokus_y": 0.2
     }
