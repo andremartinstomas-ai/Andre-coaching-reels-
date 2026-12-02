@@ -18,15 +18,36 @@
   "segmente": [
     {
       "quelle": "../roh/clip_6.mov",
-      "start": 52.0,
-      "ende": 62.2,
+      "start": 54.0,
+      "ende": 64.2,
       "ton": false,
       "zoom": 1.0
     },
     {
       "quelle": "../roh/clip_4.mov",
-      "start": 88.0,
-      "ende": 92.6,
+      "start": 20.0,
+      "ende": 24.6,
+      "ton": false,
+      "zoom": 1.0
+    },
+    {
+      "quelle": "../roh/clip_5.mov",
+      "start": 22.0,
+      "ende": 26.6,
+      "ton": false,
+      "zoom": 1.0
+    },
+    {
+      "quelle": "../roh/clip_4.mov",
+      "start": 86.0,
+      "ende": 90.6,
+      "ton": false,
+      "zoom": 1.0
+    },
+    {
+      "quelle": "../roh/clip_4.mov",
+      "start": 41.5,
+      "ende": 46.1,
       "ton": false,
       "zoom": 1.0
     },
@@ -39,43 +60,29 @@
     },
     {
       "quelle": "../roh/clip_5.mov",
-      "start": 56.0,
-      "ende": 60.6,
-      "ton": false,
-      "zoom": 1.0
-    },
-    {
-      "quelle": "../roh/clip_1.mov",
-      "start": 79.5,
-      "ende": 84.1,
-      "ton": false,
-      "zoom": 1.0
-    },
-    {
-      "quelle": "../roh/clip_7.mov",
-      "start": 58.0,
-      "ende": 62.6,
+      "start": 57.5,
+      "ende": 62.1,
       "ton": false,
       "zoom": 1.0
     },
     {
       "quelle": "../roh/clip_6.mov",
-      "start": 2.5,
-      "ende": 7.1,
+      "start": 13.0,
+      "ende": 17.6,
       "ton": false,
       "zoom": 1.0
     },
     {
       "quelle": "../roh/clip_5.mov",
-      "start": 96.0,
-      "ende": 100.6,
+      "start": 99.5,
+      "ende": 104.1,
       "ton": false,
       "zoom": 1.0
     },
     {
       "quelle": "../roh/clip_5.mov",
-      "start": 100.55,
-      "ende": 103.05,
+      "start": 104.05,
+      "ende": 106.55,
       "ton": false,
       "standbild": true,
       "zoom": 1.0
@@ -94,62 +101,69 @@
     {
       "start": 5.6,
       "ende": 10.2,
-      "label": "Option 1 von 8",
-      "titel": "Band Pull-Apart",
-      "info": "3 × 12–15"
+      "label": "Option 1 von 9",
+      "titel": "Reverse Butterfly",
+      "info": "mit Band · 3 × 12–15"
     },
     {
       "start": 10.2,
       "ende": 14.8,
-      "label": "Option 2 von 8",
-      "titel": "Außenrotation 90/90 sitzend",
-      "info": "3 × 10–12"
+      "label": "Option 2 von 9",
+      "titel": "Vorgebeugtes Rudern mit Band",
+      "info": "3 × 12–15"
     },
     {
       "start": 14.8,
       "ende": 19.4,
-      "label": "Option 3 von 8",
-      "titel": "Curl & Drücken stehend",
-      "info": "3 × 8–10"
+      "label": "Option 3 von 9",
+      "titel": "Exzentrische Außenrotation",
+      "info": "liegend, langsam ablassen · 3 × 8–10"
     },
     {
       "start": 19.4,
       "ende": 24.0,
-      "label": "Option 4 von 8",
-      "titel": "Einarmig über Kopf drücken",
-      "info": "3 × 8–10 pro Seite"
+      "label": "Option 4 von 9",
+      "titel": "Außenrotation 90/90 sitzend",
+      "info": "3 × 10–12"
     },
     {
       "start": 24.0,
       "ende": 28.6,
-      "label": "Option 5 von 8",
-      "titel": "Wand-Slide nach oben",
-      "info": "3 × 8–10"
+      "label": "Option 5 von 9",
+      "titel": "Band über Kopf auseinanderziehen",
+      "info": "3 × 10–12"
     },
     {
       "start": 28.6,
       "ende": 33.2,
-      "label": "Option 6 von 8",
-      "titel": "Rollen-Slide nach vorn",
+      "label": "Option 6 von 9",
+      "titel": "Curl & Drücken stehend",
       "info": "3 × 8–10"
     },
     {
       "start": 33.2,
       "ende": 37.8,
-      "label": "Option 7 von 8",
-      "titel": "Liegestütz",
-      "info": "3 × 6–10"
+      "label": "Option 7 von 9",
+      "titel": "Einarmig über Kopf drücken",
+      "info": "sitzend · 3 × 8–10 pro Seite"
     },
     {
       "start": 37.8,
       "ende": 42.4,
-      "label": "Option 8 von 8",
+      "label": "Option 8 von 9",
+      "titel": "Liegestütz",
+      "info": "3 × 6–10"
+    },
+    {
+      "start": 42.4,
+      "ende": 47.0,
+      "label": "Option 9 von 9",
       "titel": "Liegestütz in den Hund",
       "info": "3 × 6–8"
     },
     {
-      "start": 42.4,
-      "ende": 44.9,
+      "start": 47.0,
+      "ende": 49.5,
       "label": "Kurz merken",
       "titel": "Beide Teile\nspeichern",
       "fortschritt": false
@@ -158,7 +172,7 @@
   "untertitel_manuell": [
     {
       "start": 5.6,
-      "ende": 44.9,
+      "ende": 49.5,
       "text": "Wenn etwas wehtut, nicht tiefer in die Bewegung gehen.",
       "groesse": 52
     }

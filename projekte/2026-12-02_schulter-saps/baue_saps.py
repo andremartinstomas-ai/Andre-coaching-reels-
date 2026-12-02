@@ -19,15 +19,16 @@ BEGINNER = [  # Startzeiten so gewaehlt, dass die Uebung sichtbar ist und der Bl
     (6, 6.0, "Liegestütz auf den Knien", "3 × 8–12"),
     (7, 98.0, "Liegestütz mit Hand auf der Rolle", "mehr Streckung im Schultergelenk · 3 × 6–10"),
 ]
-FORTGESCHRITTEN = [
-    (6, 52.0, "Band Pull-Apart", "3 × 12–15"),
-    (4, 88.0, "Außenrotation 90/90 sitzend", "3 × 10–12"),
+FORTGESCHRITTEN = [  # alle Uebungen aus dem Material, die nicht im Beginner-Video sind
+    (6, 54.0, "Reverse Butterfly", "mit Band · 3 × 12–15"),
+    (4, 20.0, "Vorgebeugtes Rudern mit Band", "3 × 12–15"),
+    (5, 22.0, "Exzentrische Außenrotation", "liegend, langsam ablassen · 3 × 8–10"),
+    (4, 86.0, "Außenrotation 90/90 sitzend", "3 × 10–12"),
+    (4, 41.5, "Band über Kopf auseinanderziehen", "3 × 10–12"),
     (4, 61.5, "Curl & Drücken stehend", "3 × 8–10"),
-    (5, 56.0, "Einarmig über Kopf drücken", "3 × 8–10 pro Seite"),
-    (1, 79.5, "Wand-Slide nach oben", "3 × 8–10"),
-    (7, 58.0, "Rollen-Slide nach vorn", "3 × 8–10"),
-    (6, 2.5, "Liegestütz", "3 × 6–10"),
-    (5, 96.0, "Liegestütz in den Hund", "3 × 6–8"),
+    (5, 57.5, "Einarmig über Kopf drücken", "sitzend · 3 × 8–10 pro Seite"),
+    (6, 13.0, "Liegestütz", "3 × 6–10"),
+    (5, 99.5, "Liegestütz in den Hund", "3 × 6–8"),
 ]
 
 QUELLEN = [
