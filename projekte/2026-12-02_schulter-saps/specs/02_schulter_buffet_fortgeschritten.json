@@ -18,10 +18,20 @@
   "segmente": [
     {
       "quelle": "../roh/clip_6.mov",
-      "start": 54.0,
-      "ende": 64.2,
+      "start": 70.0,
+      "ende": 75.6,
       "ton": false,
-      "zoom": 1.0
+      "standbild": true,
+      "zoom": 1.42,
+      "fokus_y": 0.0
+    },
+    {
+      "quelle": "../roh/clip_6.mov",
+      "start": 62.0,
+      "ende": 66.6,
+      "ton": false,
+      "zoom": 1.42,
+      "fokus_y": 0.0
     },
     {
       "quelle": "../roh/clip_4.mov",
@@ -39,15 +49,8 @@
     },
     {
       "quelle": "../roh/clip_4.mov",
-      "start": 86.0,
-      "ende": 90.6,
-      "ton": false,
-      "zoom": 1.0
-    },
-    {
-      "quelle": "../roh/clip_4.mov",
-      "start": 41.5,
-      "ende": 46.1,
+      "start": 92.0,
+      "ende": 96.6,
       "ton": false,
       "zoom": 1.0
     },
@@ -74,15 +77,15 @@
     },
     {
       "quelle": "../roh/clip_5.mov",
-      "start": 99.5,
-      "ende": 104.1,
+      "start": 99.2,
+      "ende": 106.2,
       "ton": false,
       "zoom": 1.0
     },
     {
       "quelle": "../roh/clip_5.mov",
-      "start": 104.05,
-      "ende": 106.55,
+      "start": 106.15,
+      "ende": 108.65,
       "ton": false,
       "standbild": true,
       "zoom": 1.0
@@ -101,69 +104,62 @@
     {
       "start": 5.6,
       "ende": 10.2,
-      "label": "Option 1 von 9",
+      "label": "Option 1 von 8",
       "titel": "Reverse Butterfly",
       "info": "mit Band · 3 × 12–15"
     },
     {
       "start": 10.2,
       "ende": 14.8,
-      "label": "Option 2 von 9",
-      "titel": "Vorgebeugtes Rudern mit Band",
-      "info": "3 × 12–15"
+      "label": "Option 2 von 8",
+      "titel": "Face Pulls",
+      "info": "mit Band · 3 × 12–15"
     },
     {
       "start": 14.8,
       "ende": 19.4,
-      "label": "Option 3 von 9",
+      "label": "Option 3 von 8",
       "titel": "Exzentrische Außenrotation",
       "info": "liegend, langsam ablassen · 3 × 8–10"
     },
     {
       "start": 19.4,
       "ende": 24.0,
-      "label": "Option 4 von 9",
-      "titel": "Außenrotation 90/90 sitzend",
-      "info": "3 × 10–12"
+      "label": "Option 4 von 8",
+      "titel": "Exzentrische Innenrotation",
+      "info": "sitzend, langsam ablassen · 3 × 8–10"
     },
     {
       "start": 24.0,
       "ende": 28.6,
-      "label": "Option 5 von 9",
-      "titel": "Band über Kopf auseinanderziehen",
+      "label": "Option 5 von 8",
+      "titel": "Seitheben",
       "info": "3 × 10–12"
     },
     {
       "start": 28.6,
       "ende": 33.2,
-      "label": "Option 6 von 9",
-      "titel": "Curl & Drücken stehend",
-      "info": "3 × 8–10"
-    },
-    {
-      "start": 33.2,
-      "ende": 37.8,
-      "label": "Option 7 von 9",
+      "label": "Option 6 von 8",
       "titel": "Einarmig über Kopf drücken",
       "info": "sitzend · 3 × 8–10 pro Seite"
     },
     {
-      "start": 37.8,
-      "ende": 42.4,
-      "label": "Option 8 von 9",
+      "start": 33.2,
+      "ende": 37.8,
+      "label": "Option 7 von 8",
       "titel": "Liegestütz",
       "info": "3 × 6–10"
     },
     {
-      "start": 42.4,
-      "ende": 47.0,
-      "label": "Option 9 von 9",
+      "start": 37.8,
+      "ende": 44.8,
+      "label": "Option 8 von 8",
       "titel": "Liegestütz in den Hund",
       "info": "3 × 6–8"
     },
     {
-      "start": 47.0,
-      "ende": 49.5,
+      "start": 44.8,
+      "ende": 47.3,
       "label": "Kurz merken",
       "titel": "Beide Teile\nspeichern",
       "fortschritt": false
@@ -172,7 +168,7 @@
   "untertitel_manuell": [
     {
       "start": 5.6,
-      "ende": 49.5,
+      "ende": 47.3,
       "text": "Wenn etwas wehtut, nicht tiefer in die Bewegung gehen.",
       "groesse": 52
     }

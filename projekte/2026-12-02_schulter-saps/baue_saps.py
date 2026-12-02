@@ -19,17 +19,17 @@ BEGINNER = [  # Startzeiten so gewaehlt, dass die Uebung sichtbar ist und der Bl
     (6, 6.0, "Liegestütz auf den Knien", "3 × 8–12"),
     (7, 98.0, "Liegestütz mit Hand auf der Rolle", "mehr Streckung im Schultergelenk · 3 × 6–10"),
 ]
-FORTGESCHRITTEN = [  # alle Uebungen aus dem Material, die nicht im Beginner-Video sind
-    (6, 54.0, "Reverse Butterfly", "mit Band · 3 × 12–15"),
-    (4, 20.0, "Vorgebeugtes Rudern mit Band", "3 × 12–15"),
+FORTGESCHRITTEN = [  # (Clip, Start, Name, Dosierung[, Laenge])
+    (6, 62.0, "Reverse Butterfly", "mit Band · 3 × 12–15"),
+    (4, 20.0, "Face Pulls", "mit Band · 3 × 12–15"),
     (5, 22.0, "Exzentrische Außenrotation", "liegend, langsam ablassen · 3 × 8–10"),
-    (4, 86.0, "Außenrotation 90/90 sitzend", "3 × 10–12"),
-    (4, 41.5, "Band über Kopf auseinanderziehen", "3 × 10–12"),
-    (4, 61.5, "Curl & Drücken stehend", "3 × 8–10"),
+    (4, 92.0, "Exzentrische Innenrotation", "sitzend, langsam ablassen · 3 × 8–10"),
+    (4, 61.5, "Seitheben", "3 × 10–12"),
     (5, 57.5, "Einarmig über Kopf drücken", "sitzend · 3 × 8–10 pro Seite"),
     (6, 13.0, "Liegestütz", "3 × 6–10"),
-    (5, 99.5, "Liegestütz in den Hund", "3 × 6–8"),
+    (5, 99.2, "Liegestütz in den Hund", "3 × 6–8", 7.0),
 ]
+INTRO_STANDBILD = {"02_schulter_buffet_fortgeschritten": (6, 70.0)}  # Hook/Intro auf Standbild, Uebung 1 startet sauber
 
 QUELLEN = [
     {"text": "Übungstherapie ist die Erstlinienbehandlung bei subakromialen Schulterschmerzen; eine beste Übung oder Dosierung ist nicht belegt.",
@@ -44,13 +44,19 @@ QUELLEN = [
 def baue(name, uebungen, hook, unter, intro, ende_label, ende_titel, caption, tags):
     segs, kapitel, t = [], [], 0.0
     n = len(uebungen)
-    for i, (clip, start, titel, dosis) in enumerate(uebungen):
-        laenge = PRO + (HOOK_ZEIT + INTRO_ZEIT if i == 0 else 0)
-        if i == 0:
-            start = max(0.0, start)
-        segs.append({"quelle": f"../roh/clip_{clip}.mov", "start": start, "ende": round(start + laenge, 2), "ton": False,
-                     "zoom": 1.0})
-        k0 = t + (HOOK_ZEIT + INTRO_ZEIT if i == 0 else 0)
+    standbild = INTRO_STANDBILD.get(name)
+    if standbild:
+        segs.append({"quelle": f"../roh/clip_{standbild[0]}.mov", "start": standbild[1], "ende": standbild[1] + HOOK_ZEIT + INTRO_ZEIT,
+                     "ton": False, "standbild": True, "zoom": 1.42, "fokus_y": 0.0})
+        t = HOOK_ZEIT + INTRO_ZEIT
+    for i, u in enumerate(uebungen):
+        clip, start, titel, dosis = u[:4]
+        laenge = (u[4] if len(u) > 4 else PRO) + (HOOK_ZEIT + INTRO_ZEIT if i == 0 and not standbild else 0)
+        seg = {"quelle": f"../roh/clip_{clip}.mov", "start": start, "ende": round(start + laenge, 2), "ton": False, "zoom": 1.0}
+        if titel == "Reverse Butterfly":
+            seg.update(zoom=1.42, fokus_y=0.0)
+        segs.append(seg)
+        k0 = t + (HOOK_ZEIT + INTRO_ZEIT if i == 0 and not standbild else 0)
         kapitel.append({"start": round(k0, 2), "ende": round(t + laenge, 2), "label": f"Option {i + 1} von {n}",
                         "titel": titel, "info": dosis})
         t += laenge
