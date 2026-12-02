@@ -27,56 +27,63 @@ Dialogue: 5,0:00:00.00,0:00:03.00,HookUnter,,0,0,0,,{\an8\pos(540,648)\fscx118\f
 Dialogue: 4,0:00:03.00,0:00:05.60,Fakt,,0,0,0,,{\an8\pos(540,700)\fad(120,120)\fs116}KEIN FESTER PLAN.
 Dialogue: 4,0:00:03.00,0:00:05.60,Fakt,,0,0,0,,{\an8\pos(540,800)\fad(120,120)\fs116}NIMM, WAS SICH GUT ANFÜHLT.
 Dialogue: 4,0:00:03.00,0:00:05.60,Fakt,,0,0,0,,{\an8\pos(540,900)\fad(120,120)\fs116}{\c&H0000B8F8}WAS NICHT GEHT, LÄSST DU WEG.{\c&H00FFFFFF&}
-Dialogue: 1,0:00:00.00,0:00:40.30,Form,,0,0,0,,{\an7\pos(85,30)\c&H00FFFFFF\alpha&H50&\bord0\shad0\p1}m 0 0 l 118 0 118 8 0 8{\p0}
-Dialogue: 2,0:00:05.60,0:00:10.20,Form,,0,0,0,,{\an7\pos(85,30)\c&H0000B8F8\alpha&H00&\bord0\shad0\fscx0\t(0,4600,\fscx100)\p1}m 0 0 l 118 0 118 8 0 8{\p0}
-Dialogue: 2,0:00:10.20,0:00:40.30,Form,,0,0,0,,{\an7\pos(85,30)\c&H0000B8F8\alpha&H00&\bord0\shad0\p1}m 0 0 l 118 0 118 8 0 8{\p0}
-Dialogue: 1,0:00:00.00,0:00:40.30,Form,,0,0,0,,{\an7\pos(217,30)\c&H00FFFFFF\alpha&H50&\bord0\shad0\p1}m 0 0 l 118 0 118 8 0 8{\p0}
-Dialogue: 2,0:00:10.20,0:00:14.80,Form,,0,0,0,,{\an7\pos(217,30)\c&H0000B8F8\alpha&H00&\bord0\shad0\fscx0\t(0,4600,\fscx100)\p1}m 0 0 l 118 0 118 8 0 8{\p0}
-Dialogue: 2,0:00:14.80,0:00:40.30,Form,,0,0,0,,{\an7\pos(217,30)\c&H0000B8F8\alpha&H00&\bord0\shad0\p1}m 0 0 l 118 0 118 8 0 8{\p0}
-Dialogue: 1,0:00:00.00,0:00:40.30,Form,,0,0,0,,{\an7\pos(349,30)\c&H00FFFFFF\alpha&H50&\bord0\shad0\p1}m 0 0 l 118 0 118 8 0 8{\p0}
-Dialogue: 2,0:00:14.80,0:00:19.40,Form,,0,0,0,,{\an7\pos(349,30)\c&H0000B8F8\alpha&H00&\bord0\shad0\fscx0\t(0,4599,\fscx100)\p1}m 0 0 l 118 0 118 8 0 8{\p0}
-Dialogue: 2,0:00:19.40,0:00:40.30,Form,,0,0,0,,{\an7\pos(349,30)\c&H0000B8F8\alpha&H00&\bord0\shad0\p1}m 0 0 l 118 0 118 8 0 8{\p0}
-Dialogue: 1,0:00:00.00,0:00:40.30,Form,,0,0,0,,{\an7\pos(481,30)\c&H00FFFFFF\alpha&H50&\bord0\shad0\p1}m 0 0 l 118 0 118 8 0 8{\p0}
-Dialogue: 2,0:00:19.40,0:00:24.00,Form,,0,0,0,,{\an7\pos(481,30)\c&H0000B8F8\alpha&H00&\bord0\shad0\fscx0\t(0,4600,\fscx100)\p1}m 0 0 l 118 0 118 8 0 8{\p0}
-Dialogue: 2,0:00:24.00,0:00:40.30,Form,,0,0,0,,{\an7\pos(481,30)\c&H0000B8F8\alpha&H00&\bord0\shad0\p1}m 0 0 l 118 0 118 8 0 8{\p0}
-Dialogue: 1,0:00:00.00,0:00:40.30,Form,,0,0,0,,{\an7\pos(613,30)\c&H00FFFFFF\alpha&H50&\bord0\shad0\p1}m 0 0 l 118 0 118 8 0 8{\p0}
-Dialogue: 2,0:00:24.00,0:00:28.60,Form,,0,0,0,,{\an7\pos(613,30)\c&H0000B8F8\alpha&H00&\bord0\shad0\fscx0\t(0,4600,\fscx100)\p1}m 0 0 l 118 0 118 8 0 8{\p0}
-Dialogue: 2,0:00:28.60,0:00:40.30,Form,,0,0,0,,{\an7\pos(613,30)\c&H0000B8F8\alpha&H00&\bord0\shad0\p1}m 0 0 l 118 0 118 8 0 8{\p0}
-Dialogue: 1,0:00:00.00,0:00:40.30,Form,,0,0,0,,{\an7\pos(745,30)\c&H00FFFFFF\alpha&H50&\bord0\shad0\p1}m 0 0 l 118 0 118 8 0 8{\p0}
-Dialogue: 2,0:00:28.60,0:00:33.20,Form,,0,0,0,,{\an7\pos(745,30)\c&H0000B8F8\alpha&H00&\bord0\shad0\fscx0\t(0,4600,\fscx100)\p1}m 0 0 l 118 0 118 8 0 8{\p0}
-Dialogue: 2,0:00:33.20,0:00:40.30,Form,,0,0,0,,{\an7\pos(745,30)\c&H0000B8F8\alpha&H00&\bord0\shad0\p1}m 0 0 l 118 0 118 8 0 8{\p0}
-Dialogue: 1,0:00:00.00,0:00:40.30,Form,,0,0,0,,{\an7\pos(877,30)\c&H00FFFFFF\alpha&H50&\bord0\shad0\p1}m 0 0 l 118 0 118 8 0 8{\p0}
-Dialogue: 2,0:00:33.20,0:00:37.80,Form,,0,0,0,,{\an7\pos(877,30)\c&H0000B8F8\alpha&H00&\bord0\shad0\fscx0\t(0,4599,\fscx100)\p1}m 0 0 l 118 0 118 8 0 8{\p0}
-Dialogue: 2,0:00:37.80,0:00:40.30,Form,,0,0,0,,{\an7\pos(877,30)\c&H0000B8F8\alpha&H00&\bord0\shad0\p1}m 0 0 l 118 0 118 8 0 8{\p0}
-Dialogue: 3,0:00:05.60,0:00:10.20,Label,,0,0,0,,{\an9\pos(995,270)\fad(120,100)}OPTION 1 VON 7
+Dialogue: 1,0:00:00.00,0:00:44.90,Form,,0,0,0,,{\an7\pos(85,30)\c&H00FFFFFF\alpha&H50&\bord0\shad0\p1}m 0 0 l 102 0 102 8 0 8{\p0}
+Dialogue: 2,0:00:05.60,0:00:10.20,Form,,0,0,0,,{\an7\pos(85,30)\c&H0000B8F8\alpha&H00&\bord0\shad0\fscx0\t(0,4600,\fscx100)\p1}m 0 0 l 102 0 102 8 0 8{\p0}
+Dialogue: 2,0:00:10.20,0:00:44.90,Form,,0,0,0,,{\an7\pos(85,30)\c&H0000B8F8\alpha&H00&\bord0\shad0\p1}m 0 0 l 102 0 102 8 0 8{\p0}
+Dialogue: 1,0:00:00.00,0:00:44.90,Form,,0,0,0,,{\an7\pos(200,30)\c&H00FFFFFF\alpha&H50&\bord0\shad0\p1}m 0 0 l 102 0 102 8 0 8{\p0}
+Dialogue: 2,0:00:10.20,0:00:14.80,Form,,0,0,0,,{\an7\pos(200,30)\c&H0000B8F8\alpha&H00&\bord0\shad0\fscx0\t(0,4600,\fscx100)\p1}m 0 0 l 102 0 102 8 0 8{\p0}
+Dialogue: 2,0:00:14.80,0:00:44.90,Form,,0,0,0,,{\an7\pos(200,30)\c&H0000B8F8\alpha&H00&\bord0\shad0\p1}m 0 0 l 102 0 102 8 0 8{\p0}
+Dialogue: 1,0:00:00.00,0:00:44.90,Form,,0,0,0,,{\an7\pos(316,30)\c&H00FFFFFF\alpha&H50&\bord0\shad0\p1}m 0 0 l 102 0 102 8 0 8{\p0}
+Dialogue: 2,0:00:14.80,0:00:19.40,Form,,0,0,0,,{\an7\pos(316,30)\c&H0000B8F8\alpha&H00&\bord0\shad0\fscx0\t(0,4599,\fscx100)\p1}m 0 0 l 102 0 102 8 0 8{\p0}
+Dialogue: 2,0:00:19.40,0:00:44.90,Form,,0,0,0,,{\an7\pos(316,30)\c&H0000B8F8\alpha&H00&\bord0\shad0\p1}m 0 0 l 102 0 102 8 0 8{\p0}
+Dialogue: 1,0:00:00.00,0:00:44.90,Form,,0,0,0,,{\an7\pos(432,30)\c&H00FFFFFF\alpha&H50&\bord0\shad0\p1}m 0 0 l 102 0 102 8 0 8{\p0}
+Dialogue: 2,0:00:19.40,0:00:24.00,Form,,0,0,0,,{\an7\pos(432,30)\c&H0000B8F8\alpha&H00&\bord0\shad0\fscx0\t(0,4600,\fscx100)\p1}m 0 0 l 102 0 102 8 0 8{\p0}
+Dialogue: 2,0:00:24.00,0:00:44.90,Form,,0,0,0,,{\an7\pos(432,30)\c&H0000B8F8\alpha&H00&\bord0\shad0\p1}m 0 0 l 102 0 102 8 0 8{\p0}
+Dialogue: 1,0:00:00.00,0:00:44.90,Form,,0,0,0,,{\an7\pos(547,30)\c&H00FFFFFF\alpha&H50&\bord0\shad0\p1}m 0 0 l 102 0 102 8 0 8{\p0}
+Dialogue: 2,0:00:24.00,0:00:28.60,Form,,0,0,0,,{\an7\pos(547,30)\c&H0000B8F8\alpha&H00&\bord0\shad0\fscx0\t(0,4600,\fscx100)\p1}m 0 0 l 102 0 102 8 0 8{\p0}
+Dialogue: 2,0:00:28.60,0:00:44.90,Form,,0,0,0,,{\an7\pos(547,30)\c&H0000B8F8\alpha&H00&\bord0\shad0\p1}m 0 0 l 102 0 102 8 0 8{\p0}
+Dialogue: 1,0:00:00.00,0:00:44.90,Form,,0,0,0,,{\an7\pos(662,30)\c&H00FFFFFF\alpha&H50&\bord0\shad0\p1}m 0 0 l 102 0 102 8 0 8{\p0}
+Dialogue: 2,0:00:28.60,0:00:33.20,Form,,0,0,0,,{\an7\pos(662,30)\c&H0000B8F8\alpha&H00&\bord0\shad0\fscx0\t(0,4600,\fscx100)\p1}m 0 0 l 102 0 102 8 0 8{\p0}
+Dialogue: 2,0:00:33.20,0:00:44.90,Form,,0,0,0,,{\an7\pos(662,30)\c&H0000B8F8\alpha&H00&\bord0\shad0\p1}m 0 0 l 102 0 102 8 0 8{\p0}
+Dialogue: 1,0:00:00.00,0:00:44.90,Form,,0,0,0,,{\an7\pos(778,30)\c&H00FFFFFF\alpha&H50&\bord0\shad0\p1}m 0 0 l 102 0 102 8 0 8{\p0}
+Dialogue: 2,0:00:33.20,0:00:37.80,Form,,0,0,0,,{\an7\pos(778,30)\c&H0000B8F8\alpha&H00&\bord0\shad0\fscx0\t(0,4599,\fscx100)\p1}m 0 0 l 102 0 102 8 0 8{\p0}
+Dialogue: 2,0:00:37.80,0:00:44.90,Form,,0,0,0,,{\an7\pos(778,30)\c&H0000B8F8\alpha&H00&\bord0\shad0\p1}m 0 0 l 102 0 102 8 0 8{\p0}
+Dialogue: 1,0:00:00.00,0:00:44.90,Form,,0,0,0,,{\an7\pos(894,30)\c&H00FFFFFF\alpha&H50&\bord0\shad0\p1}m 0 0 l 102 0 102 8 0 8{\p0}
+Dialogue: 2,0:00:37.80,0:00:42.40,Form,,0,0,0,,{\an7\pos(894,30)\c&H0000B8F8\alpha&H00&\bord0\shad0\fscx0\t(0,4600,\fscx100)\p1}m 0 0 l 102 0 102 8 0 8{\p0}
+Dialogue: 2,0:00:42.40,0:00:44.90,Form,,0,0,0,,{\an7\pos(894,30)\c&H0000B8F8\alpha&H00&\bord0\shad0\p1}m 0 0 l 102 0 102 8 0 8{\p0}
+Dialogue: 3,0:00:05.60,0:00:10.20,Label,,0,0,0,,{\an9\pos(995,270)\fad(120,100)}OPTION 1 VON 8
 Dialogue: 3,0:00:05.60,0:00:10.20,Form,,0,0,0,,{\an7\pos(565,350)\c&H0000B8F8\alpha&H00&\bord0\shad0\fad(120,100)\p1}m 0 0 l 430 0 430 6 0 6{\p0}
-Dialogue: 3,0:00:05.60,0:00:10.20,Titel,,0,0,0,,{\an9\pos(995,366)\fad(120,100)\fs111}VORGEBEUGTES RUDERN MIT BAND
-Dialogue: 3,0:00:05.60,0:00:10.20,Info,,0,0,0,,{\an9\pos(995,467)\fad(120,100)}3 × 12–15
-Dialogue: 3,0:00:10.20,0:00:14.80,Label,,0,0,0,,{\an9\pos(995,270)\fad(120,100)}OPTION 2 VON 7
+Dialogue: 3,0:00:05.60,0:00:10.20,Titel,,0,0,0,,{\an9\pos(995,366)\fad(120,100)\fs109}ROLLE NACH VORN-OBEN SCHIEBEN
+Dialogue: 3,0:00:05.60,0:00:10.20,Info,,0,0,0,,{\an9\pos(995,466)\fad(120,100)}3 × 8–10
+Dialogue: 3,0:00:10.20,0:00:14.80,Label,,0,0,0,,{\an9\pos(995,270)\fad(120,100)}OPTION 2 VON 8
 Dialogue: 3,0:00:10.20,0:00:14.80,Form,,0,0,0,,{\an7\pos(565,350)\c&H0000B8F8\alpha&H00&\bord0\shad0\fad(120,100)\p1}m 0 0 l 430 0 430 6 0 6{\p0}
 Dialogue: 3,0:00:10.20,0:00:14.80,Titel,,0,0,0,,{\an9\pos(995,366)\fad(120,100)\fs105}AUSSENROTATION MIT BAND HALTEN
-Dialogue: 3,0:00:10.20,0:00:14.80,Info,,0,0,0,,{\an9\pos(995,462)\fad(120,100)}4 × 30–45 SEK
-Dialogue: 3,0:00:14.80,0:00:19.40,Label,,0,0,0,,{\an9\pos(995,270)\fad(120,100)}OPTION 3 VON 7
+Dialogue: 3,0:00:10.20,0:00:14.80,Info,,0,0,0,,{\an9\pos(995,462)\fad(120,100)}ISOMETRISCH · 4 × 30–45 SEK
+Dialogue: 3,0:00:14.80,0:00:19.40,Label,,0,0,0,,{\an9\pos(995,270)\fad(120,100)}OPTION 3 VON 8
 Dialogue: 3,0:00:14.80,0:00:19.40,Form,,0,0,0,,{\an7\pos(565,350)\c&H0000B8F8\alpha&H00&\bord0\shad0\fad(120,100)\p1}m 0 0 l 430 0 430 6 0 6{\p0}
 Dialogue: 3,0:00:14.80,0:00:19.40,Titel,,0,0,0,,{\an9\pos(995,366)\fad(120,100)\fs108}AUSSENROTATION GEGEN DIE WAND
 Dialogue: 3,0:00:14.80,0:00:19.40,Info,,0,0,0,,{\an9\pos(995,465)\fad(120,100)}ISOMETRISCH · 4 × 30–45 SEK
-Dialogue: 3,0:00:19.40,0:00:24.00,Label,,0,0,0,,{\an9\pos(995,270)\fad(120,100)}OPTION 4 VON 7
+Dialogue: 3,0:00:19.40,0:00:24.00,Label,,0,0,0,,{\an9\pos(995,270)\fad(120,100)}OPTION 4 VON 8
 Dialogue: 3,0:00:19.40,0:00:24.00,Form,,0,0,0,,{\an7\pos(565,350)\c&H0000B8F8\alpha&H00&\bord0\shad0\fad(120,100)\p1}m 0 0 l 430 0 430 6 0 6{\p0}
 Dialogue: 3,0:00:19.40,0:00:24.00,Titel,,0,0,0,,{\an9\pos(995,366)\fad(120,100)\fs132}ABDUKTION GEGEN DIE WAND
 Dialogue: 3,0:00:19.40,0:00:24.00,Info,,0,0,0,,{\an9\pos(995,485)\fad(120,100)}ISOMETRISCH · 4 × 30–45 SEK
-Dialogue: 3,0:00:24.00,0:00:28.60,Label,,0,0,0,,{\an9\pos(995,270)\fad(120,100)}OPTION 5 VON 7
+Dialogue: 3,0:00:24.00,0:00:28.60,Label,,0,0,0,,{\an9\pos(995,270)\fad(120,100)}OPTION 5 VON 8
 Dialogue: 3,0:00:24.00,0:00:28.60,Form,,0,0,0,,{\an7\pos(565,350)\c&H0000B8F8\alpha&H00&\bord0\shad0\fad(120,100)\p1}m 0 0 l 430 0 430 6 0 6{\p0}
-Dialogue: 3,0:00:24.00,0:00:28.60,Titel,,0,0,0,,{\an9\pos(995,366)\fad(120,100)\fs98}NACH VORN GEGEN DIE WAND DRÜCKEN
-Dialogue: 3,0:00:24.00,0:00:28.60,Info,,0,0,0,,{\an9\pos(995,456)\fad(120,100)}ISOMETRISCH · 4 × 30–45 SEK
-Dialogue: 3,0:00:28.60,0:00:33.20,Label,,0,0,0,,{\an9\pos(995,270)\fad(120,100)}OPTION 6 VON 7
+Dialogue: 3,0:00:24.00,0:00:28.60,Titel,,0,0,0,,{\an9\pos(995,366)\fad(120,100)\fs122}EINARMIGES RUDERN MIT BAND
+Dialogue: 3,0:00:24.00,0:00:28.60,Info,,0,0,0,,{\an9\pos(995,477)\fad(120,100)}3 × 12–15 PRO SEITE
+Dialogue: 3,0:00:28.60,0:00:33.20,Label,,0,0,0,,{\an9\pos(995,270)\fad(120,100)}OPTION 6 VON 8
 Dialogue: 3,0:00:28.60,0:00:33.20,Form,,0,0,0,,{\an7\pos(565,350)\c&H0000B8F8\alpha&H00&\bord0\shad0\fad(120,100)\p1}m 0 0 l 430 0 430 6 0 6{\p0}
-Dialogue: 3,0:00:28.60,0:00:33.20,Titel,,0,0,0,,{\an9\pos(995,366)\fad(120,100)\fs107}BODENDRÜCKEN MIT KURZHANTELN
-Dialogue: 3,0:00:28.60,0:00:33.20,Info,,0,0,0,,{\an9\pos(995,464)\fad(120,100)}3 × 10–12
-Dialogue: 3,0:00:33.20,0:00:37.80,Label,,0,0,0,,{\an9\pos(995,270)\fad(120,100)}OPTION 7 VON 7
+Dialogue: 3,0:00:28.60,0:00:33.20,Titel,,0,0,0,,{\an9\pos(995,366)\fad(120,100)\fs160}WAND-LIEGESTÜTZ
+Dialogue: 3,0:00:28.60,0:00:33.20,Info,,0,0,0,,{\an9\pos(995,509)\fad(120,100)}3 × 10–15
+Dialogue: 3,0:00:33.20,0:00:37.80,Label,,0,0,0,,{\an9\pos(995,270)\fad(120,100)}OPTION 7 VON 8
 Dialogue: 3,0:00:33.20,0:00:37.80,Form,,0,0,0,,{\an7\pos(565,350)\c&H0000B8F8\alpha&H00&\bord0\shad0\fad(120,100)\p1}m 0 0 l 430 0 430 6 0 6{\p0}
-Dialogue: 3,0:00:33.20,0:00:37.80,Titel,,0,0,0,,{\an9\pos(995,366)\fad(120,100)\fs160}STÜTZ HALTEN
-Dialogue: 3,0:00:33.20,0:00:37.80,Info,,0,0,0,,{\an9\pos(995,509)\fad(120,100)}3 × 20–30 SEK
-Dialogue: 3,0:00:37.80,0:00:40.30,Label,,0,0,0,,{\an9\pos(995,270)\fad(120,100)}TEIL 2
-Dialogue: 3,0:00:37.80,0:00:40.30,Form,,0,0,0,,{\an7\pos(565,350)\c&H0000B8F8\alpha&H00&\bord0\shad0\fad(120,100)\p1}m 0 0 l 430 0 430 6 0 6{\p0}
-Dialogue: 3,0:00:37.80,0:00:40.30,Titel,,0,0,0,,{\an9\pos(995,366)\fad(120,100)\fs160}NACHSCHLAG FOLGT
-Dialogue: 1,0:00:05.60,0:00:40.30,Sub,,0,0,0,,{\fad(100,100)\fs52}WENN ETWAS WEHTUT, NICHT TIEFER IN DIE BEWEGUNG GEHEN.
+Dialogue: 3,0:00:33.20,0:00:37.80,Titel,,0,0,0,,{\an9\pos(995,366)\fad(120,100)\fs111}WAND-LIEGESTÜTZ, EIN ARM OBEN
+Dialogue: 3,0:00:33.20,0:00:37.80,Info,,0,0,0,,{\an9\pos(995,467)\fad(120,100)}SCHWERER · 3 × 8–12
+Dialogue: 3,0:00:37.80,0:00:42.40,Label,,0,0,0,,{\an9\pos(995,270)\fad(120,100)}OPTION 8 VON 8
+Dialogue: 3,0:00:37.80,0:00:42.40,Form,,0,0,0,,{\an7\pos(565,350)\c&H0000B8F8\alpha&H00&\bord0\shad0\fad(120,100)\p1}m 0 0 l 430 0 430 6 0 6{\p0}
+Dialogue: 3,0:00:37.80,0:00:42.40,Titel,,0,0,0,,{\an9\pos(995,366)\fad(120,100)\fs139}LIEGESTÜTZ AUF DEN KNIEN
+Dialogue: 3,0:00:37.80,0:00:42.40,Info,,0,0,0,,{\an9\pos(995,491)\fad(120,100)}3 × 8–12
+Dialogue: 3,0:00:42.40,0:00:44.90,Label,,0,0,0,,{\an9\pos(995,270)\fad(120,100)}TEIL 2
+Dialogue: 3,0:00:42.40,0:00:44.90,Form,,0,0,0,,{\an7\pos(565,350)\c&H0000B8F8\alpha&H00&\bord0\shad0\fad(120,100)\p1}m 0 0 l 430 0 430 6 0 6{\p0}
+Dialogue: 3,0:00:42.40,0:00:44.90,Titel,,0,0,0,,{\an9\pos(995,366)\fad(120,100)\fs160}NACHSCHLAG FOLGT
+Dialogue: 1,0:00:05.60,0:00:44.90,Sub,,0,0,0,,{\fad(100,100)\fs52}WENN ETWAS WEHTUT, NICHT TIEFER IN DIE BEWEGUNG GEHEN.

@@ -8,14 +8,15 @@ SICHER = "Wenn etwas wehtut, nicht tiefer in die Bewegung gehen."
 HOOK_ZEIT, INTRO_ZEIT, PRO = 3.0, 2.6, 4.6
 
 # (Clip, Start, Name, Dosierung)
-BEGINNER = [
-    (4, 6.0, "Vorgebeugtes Rudern mit Band", "3 × 12–15"),
-    (3, 13.0, "Außenrotation mit Band halten", "4 × 30–45 Sek"),
-    (1, 41.5, "Außenrotation gegen die Wand", "isometrisch · 4 × 30–45 Sek"),
-    (2, 21.0, "Abduktion gegen die Wand", "isometrisch · 4 × 30–45 Sek"),
-    (1, 62.0, "Nach vorn gegen die Wand drücken", "isometrisch · 4 × 30–45 Sek"),
-    (5, 12.0, "Bodendrücken mit Kurzhanteln", "3 × 10–12"),
-    (7, 6.0, "Stütz halten", "3 × 20–30 Sek"),
+BEGINNER = [  # Startzeiten so gewaehlt, dass die Uebung sichtbar ist und der Blick nach vorn geht
+    (7, 66.5, "Rolle nach vorn-oben schieben", "3 × 8–10"),
+    (3, 19.2, "Außenrotation mit Band halten", "isometrisch · 4 × 30–45 Sek"),
+    (1, 51.5, "Außenrotation gegen die Wand", "isometrisch · 4 × 30–45 Sek"),
+    (2, 30.0, "Abduktion gegen die Wand", "isometrisch · 4 × 30–45 Sek"),
+    (3, 38.8, "Einarmiges Rudern mit Band", "3 × 12–15 pro Seite"),
+    (1, 62.0, "Wand-Liegestütz", "3 × 10–15"),
+    (1, 80.5, "Wand-Liegestütz, ein Arm oben", "schwerer · 3 × 8–12"),
+    (7, 31.8, "Liegestütz auf den Knien", "3 × 8–12"),
 ]
 FORTGESCHRITTEN = [
     (6, 52.0, "Band Pull-Apart", "3 × 12–15"),
