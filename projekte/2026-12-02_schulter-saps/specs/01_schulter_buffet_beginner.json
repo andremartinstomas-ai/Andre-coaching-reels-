@@ -1,0 +1,176 @@
+{
+  "titel": "01_schulter_buffet_beginner",
+  "ausgabe": "../reels/01_schulter_buffet_beginner.mp4",
+  "uebung": true,
+  "skript": {
+    "hook": "Schulter zickt? Bedien dich am Übungs-Buffet",
+    "aufbau": "Übungsauswahl statt fester Plan: jede Option mit Dosierung, man nimmt, was sich gut anfühlt.",
+    "payoff": "Fertiges Übungs-Buffet zum Speichern."
+  },
+  "hook": {
+    "text": "Schulter zickt?\n*Bedien dich am Übungs-Buffet*",
+    "unterzeile": "Nimm nur, was sich gut anfühlt",
+    "dauer": 3.0,
+    "animation": "slam",
+    "punch_in": true,
+    "visuell": "Punch-in auf die erste Übung (Bewegung im ersten Frame)"
+  },
+  "segmente": [
+    {
+      "quelle": "../roh/clip_4.mov",
+      "start": 6.0,
+      "ende": 16.2,
+      "ton": false,
+      "zoom": 1.0
+    },
+    {
+      "quelle": "../roh/clip_3.mov",
+      "start": 13.0,
+      "ende": 17.6,
+      "ton": false,
+      "zoom": 1.0
+    },
+    {
+      "quelle": "../roh/clip_1.mov",
+      "start": 41.5,
+      "ende": 46.1,
+      "ton": false,
+      "zoom": 1.0
+    },
+    {
+      "quelle": "../roh/clip_2.mov",
+      "start": 21.0,
+      "ende": 25.6,
+      "ton": false,
+      "zoom": 1.0
+    },
+    {
+      "quelle": "../roh/clip_1.mov",
+      "start": 62.0,
+      "ende": 66.6,
+      "ton": false,
+      "zoom": 1.0
+    },
+    {
+      "quelle": "../roh/clip_5.mov",
+      "start": 12.0,
+      "ende": 16.6,
+      "ton": false,
+      "zoom": 1.0
+    },
+    {
+      "quelle": "../roh/clip_7.mov",
+      "start": 6.0,
+      "ende": 10.6,
+      "ton": false,
+      "zoom": 1.0
+    },
+    {
+      "quelle": "../roh/clip_7.mov",
+      "start": 10.55,
+      "ende": 13.05,
+      "ton": false,
+      "standbild": true,
+      "zoom": 1.0
+    }
+  ],
+  "untertitel": false,
+  "einblendungen": [
+    {
+      "start": 3.0,
+      "ende": 5.6,
+      "text": "Kein fester Plan.\nNimm, was sich gut anfühlt.\n*Was nicht geht, lässt du weg.*",
+      "y": 700
+    }
+  ],
+  "kapitel": [
+    {
+      "start": 5.6,
+      "ende": 10.2,
+      "label": "Option 1 von 7",
+      "titel": "Vorgebeugtes Rudern mit Band",
+      "info": "3 × 12–15"
+    },
+    {
+      "start": 10.2,
+      "ende": 14.8,
+      "label": "Option 2 von 7",
+      "titel": "Außenrotation mit Band halten",
+      "info": "4 × 30–45 Sek"
+    },
+    {
+      "start": 14.8,
+      "ende": 19.4,
+      "label": "Option 3 von 7",
+      "titel": "Außenrotation gegen die Wand",
+      "info": "isometrisch · 4 × 30–45 Sek"
+    },
+    {
+      "start": 19.4,
+      "ende": 24.0,
+      "label": "Option 4 von 7",
+      "titel": "Abduktion gegen die Wand",
+      "info": "isometrisch · 4 × 30–45 Sek"
+    },
+    {
+      "start": 24.0,
+      "ende": 28.6,
+      "label": "Option 5 von 7",
+      "titel": "Nach vorn gegen die Wand drücken",
+      "info": "isometrisch · 4 × 30–45 Sek"
+    },
+    {
+      "start": 28.6,
+      "ende": 33.2,
+      "label": "Option 6 von 7",
+      "titel": "Bodendrücken mit Kurzhanteln",
+      "info": "3 × 10–12"
+    },
+    {
+      "start": 33.2,
+      "ende": 37.8,
+      "label": "Option 7 von 7",
+      "titel": "Stütz halten",
+      "info": "3 × 20–30 Sek"
+    },
+    {
+      "start": 37.8,
+      "ende": 40.3,
+      "label": "Teil 2",
+      "titel": "Nachschlag folgt",
+      "fortschritt": false
+    }
+  ],
+  "untertitel_manuell": [
+    {
+      "start": 5.6,
+      "ende": 40.3,
+      "text": "Wenn etwas wehtut, nicht tiefer in die Bewegung gehen.",
+      "groesse": 52
+    }
+  ],
+  "aussagen": [
+    {
+      "text": "Übungstherapie ist die Erstlinienbehandlung bei subakromialen Schulterschmerzen; eine beste Übung oder Dosierung ist nicht belegt.",
+      "quelle": "Pieters L et al. Update of systematic reviews on conservative physical therapy interventions for subacromial shoulder pain. J Orthop Sports Phys Ther 2020;50(3):131–141",
+      "status": "belegt"
+    },
+    {
+      "text": "Subakromiales Schmerzsyndrom bevorzugt konservativ behandeln, spezifische Übungen mit niedriger Intensität und hoher Frequenz.",
+      "quelle": "Diercks R et al. Guideline for diagnosis and treatment of subacromial pain syndrome. Acta Orthop 2014;85(3):314–322",
+      "status": "konsens"
+    }
+  ],
+  "caption": "Schulter zickt beim Heben? Hier ist dein Übungs-Buffet für den Einstieg, alles unter Schulterhöhe.\n\nKein fester Plan: Such dir die Übungen aus, die sich gut anfühlen. Was gerade nicht geht, lässt du einfach weg. Ein leichtes Ziehen ist okay, solange es danach nicht schlimmer wird.\n\nWenn etwas wehtut, nicht tiefer in die Bewegung gehen.\n\nSpeicher dir das Reel. Teil 2 mit der fortgeschrittenen Auswahl kommt.",
+  "hashtags": [
+    "#schulterschmerzen",
+    "#impingement",
+    "#physiotherapie",
+    "#schultertraining",
+    "#rotatorenmanschette"
+  ],
+  "hinweise": [
+    "Keine Soundeffekte; Trend-Sound in Instagram darunterlegen.",
+    "Übungsnamen bitte prüfen (aus dem Bild erschlossen)."
+  ]
+}

@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Schulter-Übungsbuffet (subakromiales Schmerzsyndrom): Teil 1 Beginner, Teil 2 Fortgeschritten."""
+import json
+from pathlib import Path
+
+P = Path(__file__).resolve().parent
+SICHER = "Wenn etwas wehtut, nicht tiefer in die Bewegung gehen."
+HOOK_ZEIT, INTRO_ZEIT, PRO = 3.0, 2.6, 4.6
+
+# (Clip, Start, Name, Dosierung)
+BEGINNER = [
+    (4, 6.0, "Vorgebeugtes Rudern mit Band", "3 × 12–15"),
+    (3, 13.0, "Außenrotation mit Band halten", "4 × 30–45 Sek"),
+    (1, 41.5, "Außenrotation gegen die Wand", "isometrisch · 4 × 30–45 Sek"),
+    (2, 21.0, "Abduktion gegen die Wand", "isometrisch · 4 × 30–45 Sek"),
+    (1, 62.0, "Nach vorn gegen die Wand drücken", "isometrisch · 4 × 30–45 Sek"),
+    (5, 12.0, "Bodendrücken mit Kurzhanteln", "3 × 10–12"),
+    (7, 6.0, "Stütz halten", "3 × 20–30 Sek"),
+]
+FORTGESCHRITTEN = [
+    (6, 52.0, "Band Pull-Apart", "3 × 12–15"),
+    (4, 88.0, "Außenrotation 90/90 sitzend", "3 × 10–12"),
+    (4, 61.5, "Curl & Drücken stehend", "3 × 8–10"),
+    (5, 56.0, "Einarmig über Kopf drücken", "3 × 8–10 pro Seite"),
+    (1, 79.5, "Wand-Slide nach oben", "3 × 8–10"),
+    (7, 58.0, "Rollen-Slide nach vorn", "3 × 8–10"),
+    (6, 2.5, "Liegestütz", "3 × 6–10"),
+    (5, 96.0, "Liegestütz in den Hund", "3 × 6–8"),
+]
+
+QUELLEN = [
+    {"text": "Übungstherapie ist die Erstlinienbehandlung bei subakromialen Schulterschmerzen; eine beste Übung oder Dosierung ist nicht belegt.",
+     "quelle": "Pieters L et al. Update of systematic reviews on conservative physical therapy interventions for subacromial shoulder pain. J Orthop Sports Phys Ther 2020;50(3):131–141",
+     "status": "belegt"},
+    {"text": "Subakromiales Schmerzsyndrom bevorzugt konservativ behandeln, spezifische Übungen mit niedriger Intensität und hoher Frequenz.",
+     "quelle": "Diercks R et al. Guideline for diagnosis and treatment of subacromial pain syndrome. Acta Orthop 2014;85(3):314–322",
+     "status": "konsens"},
+]
+
+
+def baue(name, uebungen, hook, unter, intro, ende_label, ende_titel, caption, tags):
+    segs, kapitel, t = [], [], 0.0
+    n = len(uebungen)
+    for i, (clip, start, titel, dosis) in enumerate(uebungen):
+        laenge = PRO + (HOOK_ZEIT + INTRO_ZEIT if i == 0 else 0)
+        if i == 0:
+            start = max(0.0, start)
+        segs.append({"quelle": f"../roh/clip_{clip}.mov", "start": start, "ende": round(start + laenge, 2), "ton": False,
+                     "zoom": 1.0})
+        k0 = t + (HOOK_ZEIT + INTRO_ZEIT if i == 0 else 0)
+        kapitel.append({"start": round(k0, 2), "ende": round(t + laenge, 2), "label": f"Option {i + 1} von {n}",
+                        "titel": titel, "info": dosis})
+        t += laenge
+    # Schlusskarte: letztes Bild einfrieren
+    last = segs[-1]
+    segs.append({"quelle": last["quelle"], "start": round(last["ende"] - 0.05, 2), "ende": round(last["ende"] + 2.45, 2),
+                 "ton": False, "standbild": True, "zoom": 1.0})
+    kapitel.append({"start": round(t, 2), "ende": round(t + 2.5, 2), "label": ende_label, "titel": ende_titel,
+                    "fortschritt": False})
+    t += 2.5
+    spec = {
+        "titel": name, "ausgabe": f"../reels/{name}.mp4", "uebung": True,
+        "skript": {"hook": hook.replace("*", "").replace("\n", " "),
+                   "aufbau": "Übungsauswahl statt fester Plan: jede Option mit Dosierung, man nimmt, was sich gut anfühlt.",
+                   "payoff": "Fertiges Übungs-Buffet zum Speichern."},
+        "hook": {"text": hook, "unterzeile": unter, "dauer": HOOK_ZEIT, "animation": "slam", "punch_in": True,
+                 "visuell": "Punch-in auf die erste Übung (Bewegung im ersten Frame)"},
+        "segmente": segs, "untertitel": False,
+        "einblendungen": [{"start": HOOK_ZEIT, "ende": HOOK_ZEIT + INTRO_ZEIT, "text": intro, "y": 700}],
+        "kapitel": kapitel,
+        "untertitel_manuell": [{"start": HOOK_ZEIT + INTRO_ZEIT, "ende": round(t, 2), "text": SICHER, "groesse": 52}],
+        "aussagen": QUELLEN, "caption": caption, "hashtags": tags,
+        "hinweise": ["Keine Soundeffekte; Trend-Sound in Instagram darunterlegen.",
+                     "Übungsnamen bitte prüfen (aus dem Bild erschlossen)."]}
+    (P / "specs" / f"{name}.json").write_text(json.dumps(spec, ensure_ascii=False, indent=2))
+    return t
+
+
+CAP1 = ("Schulter zickt beim Heben? Hier ist dein Übungs-Buffet für den Einstieg, alles unter Schulterhöhe.\n\n"
+        "Kein fester Plan: Such dir die Übungen aus, die sich gut anfühlen. Was gerade nicht geht, lässt du einfach weg. "
+        "Ein leichtes Ziehen ist okay, solange es danach nicht schlimmer wird.\n\n"
+        "Wenn etwas wehtut, nicht tiefer in die Bewegung gehen.\n\n"
+        "Speicher dir das Reel. Teil 2 mit der fortgeschrittenen Auswahl kommt.")
+CAP2 = ("Teil 2 vom Schulter-Buffet: die fortgeschrittene Auswahl, jetzt auch mit Übungen über Kopf.\n\n"
+        "Gleiches Prinzip: Nimm, was sich gut anfühlt, und steigere langsam. Was noch nicht geht, kommt später.\n\n"
+        "Wenn etwas wehtut, nicht tiefer in die Bewegung gehen.\n\n"
+        "Speicher dir beide Teile.")
+d1 = baue("01_schulter_buffet_beginner", BEGINNER, "Schulter zickt?\n*Bedien dich am Übungs-Buffet*",
+          "Nimm nur, was sich gut anfühlt", "Kein fester Plan.\nNimm, was sich gut anfühlt.\n*Was nicht geht, lässt du weg.*",
+          "Teil 2", "Nachschlag folgt", CAP1,
+          ["#schulterschmerzen", "#impingement", "#physiotherapie", "#schultertraining", "#rotatorenmanschette"])
+d2 = baue("02_schulter_buffet_fortgeschritten", FORTGESCHRITTEN, "Schulter läuft wieder?\n*Zeit für Nachschlag*",
+          "Übungs-Buffet · Teil 2", "Wieder kein fester Plan.\nNimm, was geht.\n*Steigere in deinem Tempo.*",
+          "Kurz merken", "Beide Teile\nspeichern", CAP2,
+          ["#schulterschmerzen", "#impingement", "#physiotherapie", "#schultertraining", "#krafttraining"])
+print(f"Teil 1: {d1:.1f}s  Teil 2: {d2:.1f}s")

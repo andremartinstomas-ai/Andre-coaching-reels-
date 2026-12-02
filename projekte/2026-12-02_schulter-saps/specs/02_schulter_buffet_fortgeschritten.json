@@ -1,0 +1,190 @@
+{
+  "titel": "02_schulter_buffet_fortgeschritten",
+  "ausgabe": "../reels/02_schulter_buffet_fortgeschritten.mp4",
+  "uebung": true,
+  "skript": {
+    "hook": "Schulter läuft wieder? Zeit für Nachschlag",
+    "aufbau": "Übungsauswahl statt fester Plan: jede Option mit Dosierung, man nimmt, was sich gut anfühlt.",
+    "payoff": "Fertiges Übungs-Buffet zum Speichern."
+  },
+  "hook": {
+    "text": "Schulter läuft wieder?\n*Zeit für Nachschlag*",
+    "unterzeile": "Übungs-Buffet · Teil 2",
+    "dauer": 3.0,
+    "animation": "slam",
+    "punch_in": true,
+    "visuell": "Punch-in auf die erste Übung (Bewegung im ersten Frame)"
+  },
+  "segmente": [
+    {
+      "quelle": "../roh/clip_6.mov",
+      "start": 52.0,
+      "ende": 62.2,
+      "ton": false,
+      "zoom": 1.0
+    },
+    {
+      "quelle": "../roh/clip_4.mov",
+      "start": 88.0,
+      "ende": 92.6,
+      "ton": false,
+      "zoom": 1.0
+    },
+    {
+      "quelle": "../roh/clip_4.mov",
+      "start": 61.5,
+      "ende": 66.1,
+      "ton": false,
+      "zoom": 1.0
+    },
+    {
+      "quelle": "../roh/clip_5.mov",
+      "start": 56.0,
+      "ende": 60.6,
+      "ton": false,
+      "zoom": 1.0
+    },
+    {
+      "quelle": "../roh/clip_1.mov",
+      "start": 79.5,
+      "ende": 84.1,
+      "ton": false,
+      "zoom": 1.0
+    },
+    {
+      "quelle": "../roh/clip_7.mov",
+      "start": 58.0,
+      "ende": 62.6,
+      "ton": false,
+      "zoom": 1.0
+    },
+    {
+      "quelle": "../roh/clip_6.mov",
+      "start": 2.5,
+      "ende": 7.1,
+      "ton": false,
+      "zoom": 1.0
+    },
+    {
+      "quelle": "../roh/clip_5.mov",
+      "start": 96.0,
+      "ende": 100.6,
+      "ton": false,
+      "zoom": 1.0
+    },
+    {
+      "quelle": "../roh/clip_5.mov",
+      "start": 100.55,
+      "ende": 103.05,
+      "ton": false,
+      "standbild": true,
+      "zoom": 1.0
+    }
+  ],
+  "untertitel": false,
+  "einblendungen": [
+    {
+      "start": 3.0,
+      "ende": 5.6,
+      "text": "Wieder kein fester Plan.\nNimm, was geht.\n*Steigere in deinem Tempo.*",
+      "y": 700
+    }
+  ],
+  "kapitel": [
+    {
+      "start": 5.6,
+      "ende": 10.2,
+      "label": "Option 1 von 8",
+      "titel": "Band Pull-Apart",
+      "info": "3 × 12–15"
+    },
+    {
+      "start": 10.2,
+      "ende": 14.8,
+      "label": "Option 2 von 8",
+      "titel": "Außenrotation 90/90 sitzend",
+      "info": "3 × 10–12"
+    },
+    {
+      "start": 14.8,
+      "ende": 19.4,
+      "label": "Option 3 von 8",
+      "titel": "Curl & Drücken stehend",
+      "info": "3 × 8–10"
+    },
+    {
+      "start": 19.4,
+      "ende": 24.0,
+      "label": "Option 4 von 8",
+      "titel": "Einarmig über Kopf drücken",
+      "info": "3 × 8–10 pro Seite"
+    },
+    {
+      "start": 24.0,
+      "ende": 28.6,
+      "label": "Option 5 von 8",
+      "titel": "Wand-Slide nach oben",
+      "info": "3 × 8–10"
+    },
+    {
+      "start": 28.6,
+      "ende": 33.2,
+      "label": "Option 6 von 8",
+      "titel": "Rollen-Slide nach vorn",
+      "info": "3 × 8–10"
+    },
+    {
+      "start": 33.2,
+      "ende": 37.8,
+      "label": "Option 7 von 8",
+      "titel": "Liegestütz",
+      "info": "3 × 6–10"
+    },
+    {
+      "start": 37.8,
+      "ende": 42.4,
+      "label": "Option 8 von 8",
+      "titel": "Liegestütz in den Hund",
+      "info": "3 × 6–8"
+    },
+    {
+      "start": 42.4,
+      "ende": 44.9,
+      "label": "Kurz merken",
+      "titel": "Beide Teile\nspeichern",
+      "fortschritt": false
+    }
+  ],
+  "untertitel_manuell": [
+    {
+      "start": 5.6,
+      "ende": 44.9,
+      "text": "Wenn etwas wehtut, nicht tiefer in die Bewegung gehen.",
+      "groesse": 52
+    }
+  ],
+  "aussagen": [
+    {
+      "text": "Übungstherapie ist die Erstlinienbehandlung bei subakromialen Schulterschmerzen; eine beste Übung oder Dosierung ist nicht belegt.",
+      "quelle": "Pieters L et al. Update of systematic reviews on conservative physical therapy interventions for subacromial shoulder pain. J Orthop Sports Phys Ther 2020;50(3):131–141",
+      "status": "belegt"
+    },
+    {
+      "text": "Subakromiales Schmerzsyndrom bevorzugt konservativ behandeln, spezifische Übungen mit niedriger Intensität und hoher Frequenz.",
+      "quelle": "Diercks R et al. Guideline for diagnosis and treatment of subacromial pain syndrome. Acta Orthop 2014;85(3):314–322",
+      "status": "konsens"
+    }
+  ],
+  "caption": "Teil 2 vom Schulter-Buffet: die fortgeschrittene Auswahl, jetzt auch mit Übungen über Kopf.\n\nGleiches Prinzip: Nimm, was sich gut anfühlt, und steigere langsam. Was noch nicht geht, kommt später.\n\nWenn etwas wehtut, nicht tiefer in die Bewegung gehen.\n\nSpeicher dir beide Teile.",
+  "hashtags": [
+    "#schulterschmerzen",
+    "#impingement",
+    "#physiotherapie",
+    "#schultertraining",
+    "#krafttraining"
+  ],
+  "hinweise": [
+    "Keine Soundeffekte; Trend-Sound in Instagram darunterlegen.",
+    "Übungsnamen bitte prüfen (aus dem Bild erschlossen)."
+  ]
+}

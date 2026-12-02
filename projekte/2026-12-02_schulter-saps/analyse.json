@@ -1,0 +1,618 @@
+[
+  {
+    "datei": "projekte/2026-12-02_schulter-saps/roh/clip_1.mov",
+    "dauer": 90.1,
+    "ton": true,
+    "breite": 720,
+    "hoehe": 1280,
+    "drehung": -90,
+    "fps": 30.0,
+    "format": "hochkant",
+    "pausen": [
+      {
+        "start": 0.0,
+        "ende": 3.87
+      },
+      {
+        "start": 4.01,
+        "ende": 11.63
+      },
+      {
+        "start": 11.88,
+        "ende": 13.8
+      },
+      {
+        "start": 13.88,
+        "ende": 14.43
+      },
+      {
+        "start": 14.98,
+        "ende": 16.09
+      },
+      {
+        "start": 16.1,
+        "ende": 17.08
+      },
+      {
+        "start": 17.09,
+        "ende": 18.63
+      },
+      {
+        "start": 18.63,
+        "ende": 23.36
+      },
+      {
+        "start": 23.36,
+        "ende": 25.8
+      },
+      {
+        "start": 26.12,
+        "ende": 30.0
+      },
+      {
+        "start": 30.15,
+        "ende": 30.9
+      },
+      {
+        "start": 31.06,
+        "ende": 31.78
+      },
+      {
+        "start": 31.78,
+        "ende": 51.41
+      },
+      {
+        "start": 51.56,
+        "ende": 60.05
+      },
+      {
+        "start": 60.12,
+        "ende": 89.05
+      },
+      {
+        "start": 89.09,
+        "ende": 90.11
+      }
+    ]
+  },
+  {
+    "datei": "projekte/2026-12-02_schulter-saps/roh/clip_2.mov",
+    "dauer": 49.47,
+    "ton": true,
+    "breite": 720,
+    "hoehe": 1280,
+    "drehung": -90,
+    "fps": 30.0,
+    "format": "hochkant",
+    "pausen": [
+      {
+        "start": 0.0,
+        "ende": 3.57
+      },
+      {
+        "start": 3.71,
+        "ende": 6.18
+      },
+      {
+        "start": 6.18,
+        "ende": 11.45
+      },
+      {
+        "start": 11.45,
+        "ende": 13.9
+      },
+      {
+        "start": 13.91,
+        "ende": 15.95
+      },
+      {
+        "start": 16.35,
+        "ende": 17.25
+      },
+      {
+        "start": 17.58,
+        "ende": 28.26
+      },
+      {
+        "start": 28.26,
+        "ende": 29.58
+      },
+      {
+        "start": 29.83,
+        "ende": 37.17
+      },
+      {
+        "start": 37.18,
+        "ende": 38.08
+      },
+      {
+        "start": 38.08,
+        "ende": 42.34
+      },
+      {
+        "start": 42.39,
+        "ende": 42.87
+      },
+      {
+        "start": 42.92,
+        "ende": 43.61
+      },
+      {
+        "start": 43.62,
+        "ende": 44.44
+      },
+      {
+        "start": 45.17,
+        "ende": 45.76
+      },
+      {
+        "start": 45.76,
+        "ende": 46.65
+      },
+      {
+        "start": 47.4,
+        "ende": 48.21
+      },
+      {
+        "start": 48.21,
+        "ende": 49.47
+      }
+    ]
+  },
+  {
+    "datei": "projekte/2026-12-02_schulter-saps/roh/clip_3.mov",
+    "dauer": 58.07,
+    "ton": true,
+    "breite": 720,
+    "hoehe": 1280,
+    "drehung": -90,
+    "fps": 30.0,
+    "format": "hochkant",
+    "pausen": [
+      {
+        "start": 0.0,
+        "ende": 2.33
+      },
+      {
+        "start": 2.33,
+        "ende": 3.03
+      },
+      {
+        "start": 3.44,
+        "ende": 4.02
+      },
+      {
+        "start": 4.1,
+        "ende": 4.8
+      },
+      {
+        "start": 4.9,
+        "ende": 29.55
+      },
+      {
+        "start": 29.61,
+        "ende": 31.7
+      },
+      {
+        "start": 31.72,
+        "ende": 32.61
+      },
+      {
+        "start": 32.63,
+        "ende": 33.04
+      },
+      {
+        "start": 33.62,
+        "ende": 56.12
+      },
+      {
+        "start": 56.12,
+        "ende": 57.23
+      },
+      {
+        "start": 57.29,
+        "ende": 58.07
+      }
+    ]
+  },
+  {
+    "datei": "projekte/2026-12-02_schulter-saps/roh/clip_4.mov",
+    "dauer": 114.27,
+    "ton": true,
+    "breite": 720,
+    "hoehe": 1280,
+    "drehung": -90,
+    "fps": 30.0,
+    "format": "hochkant",
+    "pausen": [
+      {
+        "start": 0.0,
+        "ende": 2.88
+      },
+      {
+        "start": 2.91,
+        "ende": 14.98
+      },
+      {
+        "start": 14.98,
+        "ende": 18.05
+      },
+      {
+        "start": 18.05,
+        "ende": 49.63
+      },
+      {
+        "start": 49.9,
+        "ende": 50.8
+      },
+      {
+        "start": 51.06,
+        "ende": 51.72
+      },
+      {
+        "start": 51.86,
+        "ende": 53.47
+      },
+      {
+        "start": 53.65,
+        "ende": 58.43
+      },
+      {
+        "start": 58.43,
+        "ende": 59.34
+      },
+      {
+        "start": 59.36,
+        "ende": 80.08
+      },
+      {
+        "start": 80.2,
+        "ende": 82.67
+      },
+      {
+        "start": 82.68,
+        "ende": 84.38
+      },
+      {
+        "start": 84.38,
+        "ende": 85.98
+      },
+      {
+        "start": 85.98,
+        "ende": 94.74
+      },
+      {
+        "start": 95.75,
+        "ende": 112.06
+      },
+      {
+        "start": 112.68,
+        "ende": 114.26
+      }
+    ]
+  },
+  {
+    "datei": "projekte/2026-12-02_schulter-saps/roh/clip_5.mov",
+    "dauer": 119.41,
+    "ton": true,
+    "breite": 720,
+    "hoehe": 1280,
+    "drehung": -90,
+    "fps": 30.01,
+    "format": "hochkant",
+    "pausen": [
+      {
+        "start": 0.0,
+        "ende": 1.18
+      },
+      {
+        "start": 1.43,
+        "ende": 3.22
+      },
+      {
+        "start": 3.49,
+        "ende": 8.44
+      },
+      {
+        "start": 8.67,
+        "ende": 9.36
+      },
+      {
+        "start": 9.38,
+        "ende": 10.93
+      },
+      {
+        "start": 10.93,
+        "ende": 23.07
+      },
+      {
+        "start": 23.07,
+        "ende": 28.08
+      },
+      {
+        "start": 28.53,
+        "ende": 29.14
+      },
+      {
+        "start": 29.27,
+        "ende": 38.81
+      },
+      {
+        "start": 38.81,
+        "ende": 42.79
+      },
+      {
+        "start": 43.14,
+        "ende": 49.08
+      },
+      {
+        "start": 49.16,
+        "ende": 52.23
+      },
+      {
+        "start": 52.61,
+        "ende": 70.52
+      },
+      {
+        "start": 70.63,
+        "ende": 74.63
+      },
+      {
+        "start": 74.98,
+        "ende": 76.74
+      },
+      {
+        "start": 77.36,
+        "ende": 78.71
+      },
+      {
+        "start": 78.82,
+        "ende": 83.19
+      },
+      {
+        "start": 83.2,
+        "ende": 83.86
+      },
+      {
+        "start": 84.54,
+        "ende": 85.95
+      },
+      {
+        "start": 86.71,
+        "ende": 89.46
+      },
+      {
+        "start": 89.82,
+        "ende": 91.06
+      },
+      {
+        "start": 91.06,
+        "ende": 91.54
+      },
+      {
+        "start": 91.78,
+        "ende": 92.49
+      },
+      {
+        "start": 92.53,
+        "ende": 97.97
+      },
+      {
+        "start": 97.97,
+        "ende": 103.0
+      },
+      {
+        "start": 103.0,
+        "ende": 105.52
+      },
+      {
+        "start": 105.52,
+        "ende": 106.47
+      },
+      {
+        "start": 106.47,
+        "ende": 109.92
+      },
+      {
+        "start": 109.95,
+        "ende": 119.4
+      }
+    ]
+  },
+  {
+    "datei": "projekte/2026-12-02_schulter-saps/roh/clip_6.mov",
+    "dauer": 91.31,
+    "ton": true,
+    "breite": 720,
+    "hoehe": 1280,
+    "drehung": -90,
+    "fps": 30.01,
+    "format": "hochkant",
+    "pausen": [
+      {
+        "start": 0.0,
+        "ende": 13.22
+      },
+      {
+        "start": 13.35,
+        "ende": 17.56
+      },
+      {
+        "start": 18.22,
+        "ende": 24.52
+      },
+      {
+        "start": 24.58,
+        "ende": 25.09
+      },
+      {
+        "start": 25.17,
+        "ende": 25.7
+      },
+      {
+        "start": 25.79,
+        "ende": 26.32
+      },
+      {
+        "start": 26.36,
+        "ende": 27.77
+      },
+      {
+        "start": 27.85,
+        "ende": 28.46
+      },
+      {
+        "start": 28.49,
+        "ende": 29.55
+      },
+      {
+        "start": 29.69,
+        "ende": 30.53
+      },
+      {
+        "start": 30.65,
+        "ende": 31.19
+      },
+      {
+        "start": 31.23,
+        "ende": 31.7
+      },
+      {
+        "start": 31.95,
+        "ende": 32.52
+      },
+      {
+        "start": 32.98,
+        "ende": 38.45
+      },
+      {
+        "start": 38.45,
+        "ende": 44.66
+      },
+      {
+        "start": 44.66,
+        "ende": 51.1
+      },
+      {
+        "start": 51.1,
+        "ende": 55.14
+      },
+      {
+        "start": 55.45,
+        "ende": 60.23
+      },
+      {
+        "start": 60.23,
+        "ende": 83.08
+      },
+      {
+        "start": 83.13,
+        "ende": 84.59
+      },
+      {
+        "start": 84.98,
+        "ende": 87.65
+      },
+      {
+        "start": 87.68,
+        "ende": 88.79
+      },
+      {
+        "start": 88.83,
+        "ende": 89.35
+      },
+      {
+        "start": 89.35,
+        "ende": 89.8
+      },
+      {
+        "start": 90.28,
+        "ende": 91.33
+      }
+    ]
+  },
+  {
+    "datei": "projekte/2026-12-02_schulter-saps/roh/clip_7.mov",
+    "dauer": 119.4,
+    "ton": true,
+    "breite": 720,
+    "hoehe": 1280,
+    "drehung": -90,
+    "fps": 30.0,
+    "format": "hochkant",
+    "pausen": [
+      {
+        "start": 0.0,
+        "ende": 23.51
+      },
+      {
+        "start": 23.71,
+        "ende": 42.63
+      },
+      {
+        "start": 42.63,
+        "ende": 43.78
+      },
+      {
+        "start": 43.85,
+        "ende": 44.92
+      },
+      {
+        "start": 44.92,
+        "ende": 46.33
+      },
+      {
+        "start": 46.84,
+        "ende": 47.42
+      },
+      {
+        "start": 47.67,
+        "ende": 49.46
+      },
+      {
+        "start": 49.46,
+        "ende": 50.01
+      },
+      {
+        "start": 50.01,
+        "ende": 50.53
+      },
+      {
+        "start": 50.63,
+        "ende": 51.71
+      },
+      {
+        "start": 51.71,
+        "ende": 52.96
+      },
+      {
+        "start": 53.16,
+        "ende": 55.11
+      },
+      {
+        "start": 55.57,
+        "ende": 56.23
+      },
+      {
+        "start": 56.23,
+        "ende": 87.14
+      },
+      {
+        "start": 87.15,
+        "ende": 115.16
+      },
+      {
+        "start": 115.16,
+        "ende": 117.2
+      },
+      {
+        "start": 117.27,
+        "ende": 118.1
+      },
+      {
+        "start": 118.57,
+        "ende": 119.4
+      }
+    ]
+  }
+]
