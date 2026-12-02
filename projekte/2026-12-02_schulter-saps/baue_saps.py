@@ -12,7 +12,7 @@ BEGINNER = [  # Startzeiten so gewaehlt, dass die Uebung sichtbar ist und der Bl
     (7, 66.5, "Rolle nach vorn-oben schieben", "3 × 8–10"),
     (3, 19.2, "Außenrotation mit Band halten", "isometrisch · 4 × 30–45 Sek"),
     (1, 51.5, "Außenrotation gegen die Wand", "isometrisch · 4 × 30–45 Sek"),
-    (2, 30.0, "Abduktion gegen die Wand", "isometrisch · 4 × 30–45 Sek"),
+    (2, 8.0, "Abduktion gegen die Wand", "isometrisch, Arm gestreckt · 4 × 30–45 Sek"),
     (3, 38.8, "Einarmiges Rudern mit Band", "3 × 12–15 pro Seite"),
     (1, 62.0, "Wand-Liegestütz", "3 × 10–15"),
     (1, 80.5, "Wand-Liegestütz, ein Arm oben", "schwerer · 3 × 8–12"),

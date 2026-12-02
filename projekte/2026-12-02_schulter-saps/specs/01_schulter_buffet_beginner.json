@@ -39,8 +39,8 @@
     },
     {
       "quelle": "../roh/clip_2.mov",
-      "start": 30.0,
-      "ende": 34.6,
+      "start": 8.0,
+      "ende": 12.6,
       "ton": false,
       "zoom": 1.0
     },
@@ -117,7 +117,7 @@
       "ende": 24.0,
       "label": "Option 4 von 8",
       "titel": "Abduktion gegen die Wand",
-      "info": "isometrisch · 4 × 30–45 Sek"
+      "info": "isometrisch, Arm gestreckt · 4 × 30–45 Sek"
     },
     {
       "start": 24.0,

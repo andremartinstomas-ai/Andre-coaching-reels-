@@ -66,7 +66,7 @@ Dialogue: 3,0:00:14.80,0:00:19.40,Info,,0,0,0,,{\an9\pos(995,465)\fad(120,100)}I
 Dialogue: 3,0:00:19.40,0:00:24.00,Label,,0,0,0,,{\an9\pos(995,270)\fad(120,100)}OPTION 4 VON 8
 Dialogue: 3,0:00:19.40,0:00:24.00,Form,,0,0,0,,{\an7\pos(565,350)\c&H0000B8F8\alpha&H00&\bord0\shad0\fad(120,100)\p1}m 0 0 l 430 0 430 6 0 6{\p0}
 Dialogue: 3,0:00:19.40,0:00:24.00,Titel,,0,0,0,,{\an9\pos(995,366)\fad(120,100)\fs132}ABDUKTION GEGEN DIE WAND
-Dialogue: 3,0:00:19.40,0:00:24.00,Info,,0,0,0,,{\an9\pos(995,485)\fad(120,100)}ISOMETRISCH · 4 × 30–45 SEK
+Dialogue: 3,0:00:19.40,0:00:24.00,Info,,0,0,0,,{\an9\pos(995,485)\fad(120,100)}ISOMETRISCH, ARM GESTRECKT · 4 × 30–45 SEK
 Dialogue: 3,0:00:24.00,0:00:28.60,Label,,0,0,0,,{\an9\pos(995,270)\fad(120,100)}OPTION 5 VON 8
 Dialogue: 3,0:00:24.00,0:00:28.60,Form,,0,0,0,,{\an7\pos(565,350)\c&H0000B8F8\alpha&H00&\bord0\shad0\fad(120,100)\p1}m 0 0 l 430 0 430 6 0 6{\p0}
 Dialogue: 3,0:00:24.00,0:00:28.60,Titel,,0,0,0,,{\an9\pos(995,366)\fad(120,100)\fs122}EINARMIGES RUDERN MIT BAND
