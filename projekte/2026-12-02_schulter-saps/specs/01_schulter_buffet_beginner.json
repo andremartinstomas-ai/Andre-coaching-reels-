@@ -31,9 +31,9 @@
       "zoom": 1.0
     },
     {
-      "quelle": "../roh/clip_1.mov",
-      "start": 51.5,
-      "ende": 56.1,
+      "quelle": "../roh/clip_2.mov",
+      "start": 31.0,
+      "ende": 35.6,
       "ton": false,
       "zoom": 1.0
     },
@@ -66,16 +66,23 @@
       "zoom": 1.0
     },
     {
-      "quelle": "../roh/clip_7.mov",
-      "start": 31.8,
-      "ende": 36.4,
+      "quelle": "../roh/clip_6.mov",
+      "start": 6.0,
+      "ende": 10.6,
       "ton": false,
       "zoom": 1.0
     },
     {
       "quelle": "../roh/clip_7.mov",
-      "start": 36.35,
-      "ende": 38.85,
+      "start": 98.0,
+      "ende": 102.6,
+      "ton": false,
+      "zoom": 1.0
+    },
+    {
+      "quelle": "../roh/clip_7.mov",
+      "start": 102.55,
+      "ende": 105.05,
       "ton": false,
       "standbild": true,
       "zoom": 1.0
@@ -94,62 +101,69 @@
     {
       "start": 5.6,
       "ende": 10.2,
-      "label": "Option 1 von 8",
+      "label": "Option 1 von 9",
       "titel": "Rolle nach vorn-oben schieben",
       "info": "3 × 8–10"
     },
     {
       "start": 10.2,
       "ende": 14.8,
-      "label": "Option 2 von 8",
+      "label": "Option 2 von 9",
       "titel": "Außenrotation mit Band halten",
       "info": "isometrisch · 4 × 30–45 Sek"
     },
     {
       "start": 14.8,
       "ende": 19.4,
-      "label": "Option 3 von 8",
+      "label": "Option 3 von 9",
       "titel": "Außenrotation gegen die Wand",
       "info": "isometrisch · 4 × 30–45 Sek"
     },
     {
       "start": 19.4,
       "ende": 24.0,
-      "label": "Option 4 von 8",
+      "label": "Option 4 von 9",
       "titel": "Abduktion gegen die Wand",
       "info": "isometrisch, Arm gestreckt · 4 × 30–45 Sek"
     },
     {
       "start": 24.0,
       "ende": 28.6,
-      "label": "Option 5 von 8",
+      "label": "Option 5 von 9",
       "titel": "Einarmiges Rudern mit Band",
       "info": "3 × 12–15 pro Seite"
     },
     {
       "start": 28.6,
       "ende": 33.2,
-      "label": "Option 6 von 8",
+      "label": "Option 6 von 9",
       "titel": "Wand-Liegestütz",
       "info": "3 × 10–15"
     },
     {
       "start": 33.2,
       "ende": 37.8,
-      "label": "Option 7 von 8",
+      "label": "Option 7 von 9",
       "titel": "Wand-Liegestütz, ein Arm oben",
       "info": "schwerer · 3 × 8–12"
     },
     {
       "start": 37.8,
       "ende": 42.4,
-      "label": "Option 8 von 8",
+      "label": "Option 8 von 9",
       "titel": "Liegestütz auf den Knien",
       "info": "3 × 8–12"
     },
     {
       "start": 42.4,
-      "ende": 44.9,
+      "ende": 47.0,
+      "label": "Option 9 von 9",
+      "titel": "Liegestütz mit Hand auf der Rolle",
+      "info": "mehr Streckung im Schultergelenk · 3 × 6–10"
+    },
+    {
+      "start": 47.0,
+      "ende": 49.5,
       "label": "Teil 2",
       "titel": "Nachschlag folgt",
       "fortschritt": false
@@ -158,7 +172,7 @@
   "untertitel_manuell": [
     {
       "start": 5.6,
-      "ende": 44.9,
+      "ende": 49.5,
       "text": "Wenn etwas wehtut, nicht tiefer in die Bewegung gehen.",
       "groesse": 52
     }

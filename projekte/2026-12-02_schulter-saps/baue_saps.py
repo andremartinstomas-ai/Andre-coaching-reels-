@@ -11,12 +11,13 @@ HOOK_ZEIT, INTRO_ZEIT, PRO = 3.0, 2.6, 4.6
 BEGINNER = [  # Startzeiten so gewaehlt, dass die Uebung sichtbar ist und der Blick nach vorn geht
     (7, 66.5, "Rolle nach vorn-oben schieben", "3 × 8–10"),
     (3, 19.2, "Außenrotation mit Band halten", "isometrisch · 4 × 30–45 Sek"),
-    (1, 51.5, "Außenrotation gegen die Wand", "isometrisch · 4 × 30–45 Sek"),
+    (2, 31.0, "Außenrotation gegen die Wand", "isometrisch · 4 × 30–45 Sek"),
     (2, 8.0, "Abduktion gegen die Wand", "isometrisch, Arm gestreckt · 4 × 30–45 Sek"),
     (3, 38.8, "Einarmiges Rudern mit Band", "3 × 12–15 pro Seite"),
     (1, 62.0, "Wand-Liegestütz", "3 × 10–15"),
     (1, 80.5, "Wand-Liegestütz, ein Arm oben", "schwerer · 3 × 8–12"),
-    (7, 31.8, "Liegestütz auf den Knien", "3 × 8–12"),
+    (6, 6.0, "Liegestütz auf den Knien", "3 × 8–12"),
+    (7, 98.0, "Liegestütz mit Hand auf der Rolle", "mehr Streckung im Schultergelenk · 3 × 6–10"),
 ]
 FORTGESCHRITTEN = [
     (6, 52.0, "Band Pull-Apart", "3 × 12–15"),
