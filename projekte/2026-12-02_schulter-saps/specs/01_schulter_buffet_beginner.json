@@ -13,6 +13,8 @@
     "dauer": 3.0,
     "animation": "slam",
     "punch_in": true,
+    "zoom_out_staerke": 0.7,
+    "zoom_out_dauer": 1.1,
     "visuell": "Punch-in auf die erste Übung (Bewegung im ersten Frame)"
   },
   "segmente": [

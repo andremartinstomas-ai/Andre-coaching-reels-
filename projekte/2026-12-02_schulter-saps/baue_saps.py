@@ -20,16 +20,16 @@ BEGINNER = [  # Startzeiten so gewaehlt, dass die Uebung sichtbar ist und der Bl
     (7, 98.0, "Liegestütz mit Hand auf der Rolle", "mehr Streckung im Schultergelenk · 3 × 6–10"),
 ]
 FORTGESCHRITTEN = [  # (Clip, Start, Name, Dosierung[, Laenge])
+    (4, 15.0, "Face Pulls", "mit Band · 3 × 12–15"),
     (6, 62.0, "Reverse Butterfly", "mit Band · 3 × 12–15"),
-    (4, 20.0, "Face Pulls", "mit Band · 3 × 12–15"),
     (5, 22.0, "Exzentrische Außenrotation", "liegend, langsam ablassen · 3 × 8–10"),
-    (4, 92.0, "Exzentrische Innenrotation", "sitzend, langsam ablassen · 3 × 8–10"),
+    (4, 97.0, "Exzentrische Innenrotation", "sitzend, langsam ablassen · 3 × 8–10"),
     (4, 61.5, "Seitheben", "3 × 10–12"),
     (5, 57.5, "Einarmig über Kopf drücken", "sitzend · 3 × 8–10 pro Seite"),
     (6, 13.0, "Liegestütz", "3 × 6–10"),
     (5, 99.2, "Liegestütz in den Hund", "3 × 6–8", 7.0),
 ]
-INTRO_STANDBILD = {"02_schulter_buffet_fortgeschritten": (6, 70.0)}  # Hook/Intro auf Standbild, Uebung 1 startet sauber
+INTRO_STANDBILD = {}  # kein Standbild am Anfang (André): Hook laeuft ueber die erste Uebung mit Zoom-out
 
 QUELLEN = [
     {"text": "Übungstherapie ist die Erstlinienbehandlung bei subakromialen Schulterschmerzen; eine beste Übung oder Dosierung ist nicht belegt.",
@@ -73,6 +73,7 @@ def baue(name, uebungen, hook, unter, intro, ende_label, ende_titel, caption, ta
                    "aufbau": "Übungsauswahl statt fester Plan: jede Option mit Dosierung, man nimmt, was sich gut anfühlt.",
                    "payoff": "Fertiges Übungs-Buffet zum Speichern."},
         "hook": {"text": hook, "unterzeile": unter, "dauer": HOOK_ZEIT, "animation": "slam", "punch_in": True,
+                 "zoom_out_staerke": 0.7, "zoom_out_dauer": 1.1,
                  "visuell": "Punch-in auf die erste Übung (Bewegung im ersten Frame)"},
         "segmente": segs, "untertitel": False,
         "einblendungen": [{"start": HOOK_ZEIT, "ende": HOOK_ZEIT + INTRO_ZEIT, "text": intro, "y": 700}],

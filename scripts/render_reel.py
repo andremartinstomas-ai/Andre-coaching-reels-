@@ -192,7 +192,8 @@ def segment_rendern(seg, idx, spec, spec_dir, tmp, punch_in, qualitaet):
         vf = (f"scale=w='trunc({bw:.1f}*{p}/2)*2':h='trunc({bh:.1f}*{p}/2)*2':eval=frame,"
               f"crop={W}:{H}:'max(0\\,({bw:.1f}*{p}-{W})*{fx})':'max(0\\,({bh:.1f}*{p}-{H})*{fy})'")
     elif punch_in:
-        p = "(1+0.18*max(0\\,1-t/0.5))"
+        zs, zd = float(spec["hook"].get("zoom_out_staerke", 0.18)), float(spec["hook"].get("zoom_out_dauer", 0.5))
+        p = f"(1+{zs}*pow(max(0\\,1-t/{zd})\\,2))"  # schnell rauszoomen, weich auslaufen
         # crop-x/y aus derselben Zeitkurve rechnen: 'iw/ih' bleiben im crop-Filter auf dem Startwert stehen
         vf = (f"scale=w='trunc({bw:.1f}*{p}/2)*2':h='trunc({bh:.1f}*{p}/2)*2':eval=frame,"
               f"crop={W}:{H}:'max(0\\,({bw:.1f}*{p}-{W})*{fx})':'max(0\\,({bh:.1f}*{p}-{H})*{fy})'")

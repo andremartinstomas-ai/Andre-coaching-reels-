@@ -13,17 +13,17 @@
     "dauer": 3.0,
     "animation": "slam",
     "punch_in": true,
+    "zoom_out_staerke": 0.7,
+    "zoom_out_dauer": 1.1,
     "visuell": "Punch-in auf die erste Übung (Bewegung im ersten Frame)"
   },
   "segmente": [
     {
-      "quelle": "../roh/clip_6.mov",
-      "start": 70.0,
-      "ende": 75.6,
+      "quelle": "../roh/clip_4.mov",
+      "start": 15.0,
+      "ende": 25.2,
       "ton": false,
-      "standbild": true,
-      "zoom": 1.42,
-      "fokus_y": 0.0
+      "zoom": 1.0
     },
     {
       "quelle": "../roh/clip_6.mov",
@@ -34,13 +34,6 @@
       "fokus_y": 0.0
     },
     {
-      "quelle": "../roh/clip_4.mov",
-      "start": 20.0,
-      "ende": 24.6,
-      "ton": false,
-      "zoom": 1.0
-    },
-    {
       "quelle": "../roh/clip_5.mov",
       "start": 22.0,
       "ende": 26.6,
@@ -49,8 +42,8 @@
     },
     {
       "quelle": "../roh/clip_4.mov",
-      "start": 92.0,
-      "ende": 96.6,
+      "start": 97.0,
+      "ende": 101.6,
       "ton": false,
       "zoom": 1.0
     },
@@ -105,14 +98,14 @@
       "start": 5.6,
       "ende": 10.2,
       "label": "Option 1 von 8",
-      "titel": "Reverse Butterfly",
+      "titel": "Face Pulls",
       "info": "mit Band · 3 × 12–15"
     },
     {
       "start": 10.2,
       "ende": 14.8,
       "label": "Option 2 von 8",
-      "titel": "Face Pulls",
+      "titel": "Reverse Butterfly",
       "info": "mit Band · 3 × 12–15"
     },
     {
