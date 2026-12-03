@@ -86,7 +86,7 @@ def baue(name, uebungen, hook, unter, intro, ende_label, ende_titel, caption, ta
     return t
 
 
-CAP1 = ("Schulter zickt beim Heben? Hier ist dein Übungs-Buffet für den Einstieg, alles unter Schulterhöhe.\n\n"
+CAP1 = ("Schulter zickt beim Heben? Hier ist dein Übungs-Buffet für den Einstieg, mit sanften Übungen zum Reinkommen.\n\n"
         "Kein fester Plan: Such dir die Übungen aus, die sich gut anfühlen. Was gerade nicht geht, lässt du einfach weg. "
         "Ein leichtes Ziehen ist okay, solange es danach nicht schlimmer wird.\n\n"
         "Wenn etwas wehtut, nicht tiefer in die Bewegung gehen.\n\n"
@@ -127,7 +127,7 @@ TEXTE_EN = {
     "01_schulter_buffet_beginner": dict(
         hook="Cranky shoulder?\n*Help yourself at the exercise buffet*", unter="Only take what feels good",
         intro="No fixed plan.\nTake what feels good.\n*Skip what doesn't work.*",
-        caption=("Shoulder acting up when you lift your arm? Here's your exercise buffet to get started, everything below shoulder height.\n\n"
+        caption=("Shoulder acting up when you lift your arm? Here's your exercise buffet to get started, with gentle exercises to ease you in.\n\n"
                  "No fixed plan: pick the exercises that feel good and simply skip what doesn't work right now. "
                  "A mild pull is okay, as long as it doesn't get worse afterwards.\n\n"
                  + SICHER_EN + "\n\nSave this reel. Part 2 with the advanced selection is coming."),
