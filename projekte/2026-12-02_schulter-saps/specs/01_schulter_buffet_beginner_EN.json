@@ -9,7 +9,7 @@
   },
   "hook": {
     "text": "Cranky shoulder?\n*Help yourself at the exercise buffet*",
-    "unterzeile": "Only take what feels good",
+    "unterzeile": "Just pick what feels good",
     "dauer": 3.0,
     "animation": "slam",
     "punch_in": true,

@@ -125,7 +125,7 @@ INFO_EN = [("isometrisch, Arm gestreckt", "isometric, arm straight"), ("isometri
 SICHER_EN = "If something hurts, don't go deeper into the movement."
 TEXTE_EN = {
     "01_schulter_buffet_beginner": dict(
-        hook="Cranky shoulder?\n*Help yourself at the exercise buffet*", unter="Only take what feels good",
+        hook="Cranky shoulder?\n*Help yourself at the exercise buffet*", unter="Just pick what feels good",
         intro="No fixed plan.\nTake what feels good.\n*Skip what doesn't work.*",
         caption=("Shoulder acting up when you lift your arm? Here's your exercise buffet to get started, with gentle exercises to ease you in.\n\n"
                  "No fixed plan: pick the exercises that feel good and simply skip what doesn't work right now. "
