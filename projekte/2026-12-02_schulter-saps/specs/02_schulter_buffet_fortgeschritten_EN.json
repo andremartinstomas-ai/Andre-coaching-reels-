@@ -1,0 +1,193 @@
+{
+  "titel": "02_schulter_buffet_fortgeschritten_EN",
+  "ausgabe": "../reels/02_schulter_buffet_fortgeschritten_EN.mp4",
+  "uebung": true,
+  "skript": {
+    "hook": "Shoulder feeling better? Time for seconds",
+    "aufbau": "Exercise selection instead of a fixed plan.",
+    "payoff": "Exercise buffet to save."
+  },
+  "hook": {
+    "text": "Shoulder feeling better?\n*Time for seconds*",
+    "unterzeile": "Exercise buffet · Part 2",
+    "dauer": 3.0,
+    "animation": "slam",
+    "punch_in": true,
+    "zoom_out_staerke": 0.7,
+    "zoom_out_dauer": 1.1,
+    "visuell": "Punch-in auf die erste Übung (Bewegung im ersten Frame)"
+  },
+  "segmente": [
+    {
+      "quelle": "../roh/clip_4.mov",
+      "start": 15.0,
+      "ende": 25.2,
+      "ton": false,
+      "zoom": 1.0
+    },
+    {
+      "quelle": "../roh/clip_6.mov",
+      "start": 62.0,
+      "ende": 66.6,
+      "ton": false,
+      "zoom": 1.42,
+      "fokus_y": 0.0
+    },
+    {
+      "quelle": "../roh/clip_5.mov",
+      "start": 22.0,
+      "ende": 26.6,
+      "ton": false,
+      "zoom": 1.0
+    },
+    {
+      "quelle": "../roh/clip_4.mov",
+      "start": 97.0,
+      "ende": 101.6,
+      "ton": false,
+      "zoom": 1.0
+    },
+    {
+      "quelle": "../roh/clip_4.mov",
+      "start": 61.5,
+      "ende": 66.1,
+      "ton": false,
+      "zoom": 1.0
+    },
+    {
+      "quelle": "../roh/clip_5.mov",
+      "start": 57.5,
+      "ende": 62.1,
+      "ton": false,
+      "zoom": 1.0
+    },
+    {
+      "quelle": "../roh/clip_6.mov",
+      "start": 13.0,
+      "ende": 17.6,
+      "ton": false,
+      "zoom": 1.0
+    },
+    {
+      "quelle": "../roh/clip_5.mov",
+      "start": 99.2,
+      "ende": 106.2,
+      "ton": false,
+      "zoom": 1.0
+    },
+    {
+      "quelle": "../roh/clip_5.mov",
+      "start": 106.15,
+      "ende": 108.65,
+      "ton": false,
+      "standbild": true,
+      "zoom": 1.0
+    }
+  ],
+  "untertitel": false,
+  "einblendungen": [
+    {
+      "start": 3.0,
+      "ende": 5.6,
+      "text": "Again, no fixed plan.\nTake what works.\n*Progress at your own pace.*",
+      "y": 700
+    }
+  ],
+  "kapitel": [
+    {
+      "start": 5.6,
+      "ende": 10.2,
+      "label": "Option 1 of 8",
+      "titel": "Face pulls",
+      "info": "with band · 3 × 12–15"
+    },
+    {
+      "start": 10.2,
+      "ende": 14.8,
+      "label": "Option 2 of 8",
+      "titel": "Reverse fly",
+      "info": "with band · 3 × 12–15"
+    },
+    {
+      "start": 14.8,
+      "ende": 19.4,
+      "label": "Option 3 of 8",
+      "titel": "Eccentric external rotation",
+      "info": "lying, lower slowly · 3 × 8–10"
+    },
+    {
+      "start": 19.4,
+      "ende": 24.0,
+      "label": "Option 4 of 8",
+      "titel": "Eccentric internal rotation",
+      "info": "seated, lower slowly · 3 × 8–10"
+    },
+    {
+      "start": 24.0,
+      "ende": 28.6,
+      "label": "Option 5 of 8",
+      "titel": "Lateral raise",
+      "info": "3 × 10–12"
+    },
+    {
+      "start": 28.6,
+      "ende": 33.2,
+      "label": "Option 6 of 8",
+      "titel": "Single-arm overhead press",
+      "info": "seated · 3 × 8–10 per side"
+    },
+    {
+      "start": 33.2,
+      "ende": 37.8,
+      "label": "Option 7 of 8",
+      "titel": "Push-up",
+      "info": "3 × 6–10"
+    },
+    {
+      "start": 37.8,
+      "ende": 44.8,
+      "label": "Option 8 of 8",
+      "titel": "Push-up to down dog",
+      "info": "3 × 6–8"
+    },
+    {
+      "start": 44.8,
+      "ende": 47.3,
+      "label": "Remember",
+      "titel": "Save\nboth parts",
+      "fortschritt": false
+    }
+  ],
+  "untertitel_manuell": [
+    {
+      "start": 5.6,
+      "ende": 47.3,
+      "text": "If something hurts, don't go deeper into the movement.",
+      "groesse": 52
+    }
+  ],
+  "aussagen": [
+    {
+      "text": "Exercise therapy is first-line treatment for subacromial shoulder pain; no single best exercise or dose is established.",
+      "quelle": "Pieters L et al. Update of systematic reviews on conservative physical therapy interventions for subacromial shoulder pain. J Orthop Sports Phys Ther 2020;50(3):131–141",
+      "status": "belegt"
+    },
+    {
+      "text": "Subacromial pain syndrome should preferably be treated conservatively.",
+      "quelle": "Diercks R et al. Guideline for diagnosis and treatment of subacromial pain syndrome. Acta Orthop 2014;85(3):314–322",
+      "status": "konsens"
+    }
+  ],
+  "caption": "Part 2 of the shoulder buffet: the advanced selection, now including overhead work.\n\nSame idea: take what feels good and progress slowly. What doesn't work yet comes later.\n\nIf something hurts, don't go deeper into the movement.\n\nSave both parts.",
+  "hashtags": [
+    "#shoulderpain",
+    "#impingement",
+    "#physiotherapy",
+    "#shoulderworkout",
+    "#strengthtraining"
+  ],
+  "hinweise": [
+    "English version of the German shoulder buffet; same clips and timing."
+  ],
+  "sprache": "en"
+}

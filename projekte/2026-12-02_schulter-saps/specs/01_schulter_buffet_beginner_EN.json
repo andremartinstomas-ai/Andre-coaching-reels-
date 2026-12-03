@@ -1,0 +1,206 @@
+{
+  "titel": "01_schulter_buffet_beginner_EN",
+  "ausgabe": "../reels/01_schulter_buffet_beginner_EN.mp4",
+  "uebung": true,
+  "skript": {
+    "hook": "Cranky shoulder? Help yourself at the exercise buffet",
+    "aufbau": "Exercise selection instead of a fixed plan.",
+    "payoff": "Exercise buffet to save."
+  },
+  "hook": {
+    "text": "Cranky shoulder?\n*Help yourself at the exercise buffet*",
+    "unterzeile": "Only take what feels good",
+    "dauer": 3.0,
+    "animation": "slam",
+    "punch_in": true,
+    "zoom_out_staerke": 0.7,
+    "zoom_out_dauer": 1.1,
+    "visuell": "Punch-in auf die erste Übung (Bewegung im ersten Frame)"
+  },
+  "segmente": [
+    {
+      "quelle": "../roh/clip_7.mov",
+      "start": 66.5,
+      "ende": 76.7,
+      "ton": false,
+      "zoom": 1.0
+    },
+    {
+      "quelle": "../roh/clip_3.mov",
+      "start": 19.2,
+      "ende": 23.8,
+      "ton": false,
+      "zoom": 1.0
+    },
+    {
+      "quelle": "../roh/clip_2.mov",
+      "start": 31.0,
+      "ende": 35.6,
+      "ton": false,
+      "zoom": 1.0
+    },
+    {
+      "quelle": "../roh/clip_2.mov",
+      "start": 8.0,
+      "ende": 12.6,
+      "ton": false,
+      "zoom": 1.0
+    },
+    {
+      "quelle": "../roh/clip_3.mov",
+      "start": 38.8,
+      "ende": 43.4,
+      "ton": false,
+      "zoom": 1.0
+    },
+    {
+      "quelle": "../roh/clip_1.mov",
+      "start": 62.0,
+      "ende": 66.6,
+      "ton": false,
+      "zoom": 1.0
+    },
+    {
+      "quelle": "../roh/clip_1.mov",
+      "start": 80.5,
+      "ende": 85.1,
+      "ton": false,
+      "zoom": 1.0
+    },
+    {
+      "quelle": "../roh/clip_6.mov",
+      "start": 6.0,
+      "ende": 10.6,
+      "ton": false,
+      "zoom": 1.0
+    },
+    {
+      "quelle": "../roh/clip_7.mov",
+      "start": 98.0,
+      "ende": 102.6,
+      "ton": false,
+      "zoom": 1.0
+    },
+    {
+      "quelle": "../roh/clip_7.mov",
+      "start": 102.55,
+      "ende": 105.05,
+      "ton": false,
+      "standbild": true,
+      "zoom": 1.0
+    }
+  ],
+  "untertitel": false,
+  "einblendungen": [
+    {
+      "start": 3.0,
+      "ende": 5.6,
+      "text": "No fixed plan.\nTake what feels good.\n*Skip what doesn't work.*",
+      "y": 700
+    }
+  ],
+  "kapitel": [
+    {
+      "start": 5.6,
+      "ende": 10.2,
+      "label": "Option 1 of 9",
+      "titel": "Roller slide forward & up",
+      "info": "3 × 8–10"
+    },
+    {
+      "start": 10.2,
+      "ende": 14.8,
+      "label": "Option 2 of 9",
+      "titel": "Band external rotation hold",
+      "info": "isometric · 4 × 30–45 sec"
+    },
+    {
+      "start": 14.8,
+      "ende": 19.4,
+      "label": "Option 3 of 9",
+      "titel": "External rotation into the wall",
+      "info": "isometric · 4 × 30–45 sec"
+    },
+    {
+      "start": 19.4,
+      "ende": 24.0,
+      "label": "Option 4 of 9",
+      "titel": "Abduction into the wall",
+      "info": "isometric, arm straight · 4 × 30–45 sec"
+    },
+    {
+      "start": 24.0,
+      "ende": 28.6,
+      "label": "Option 5 of 9",
+      "titel": "Single-arm band row",
+      "info": "3 × 12–15 per side"
+    },
+    {
+      "start": 28.6,
+      "ende": 33.2,
+      "label": "Option 6 of 9",
+      "titel": "Wall push-up",
+      "info": "3 × 10–15"
+    },
+    {
+      "start": 33.2,
+      "ende": 37.8,
+      "label": "Option 7 of 9",
+      "titel": "Wall push-up, one arm high",
+      "info": "harder · 3 × 8–12"
+    },
+    {
+      "start": 37.8,
+      "ende": 42.4,
+      "label": "Option 8 of 9",
+      "titel": "Knee push-up",
+      "info": "3 × 8–12"
+    },
+    {
+      "start": 42.4,
+      "ende": 47.0,
+      "label": "Option 9 of 9",
+      "titel": "Push-up, hand on roller",
+      "info": "more shoulder extension · 3 × 6–10"
+    },
+    {
+      "start": 47.0,
+      "ende": 49.5,
+      "label": "Part 2",
+      "titel": "Seconds coming",
+      "fortschritt": false
+    }
+  ],
+  "untertitel_manuell": [
+    {
+      "start": 5.6,
+      "ende": 49.5,
+      "text": "If something hurts, don't go deeper into the movement.",
+      "groesse": 52
+    }
+  ],
+  "aussagen": [
+    {
+      "text": "Exercise therapy is first-line treatment for subacromial shoulder pain; no single best exercise or dose is established.",
+      "quelle": "Pieters L et al. Update of systematic reviews on conservative physical therapy interventions for subacromial shoulder pain. J Orthop Sports Phys Ther 2020;50(3):131–141",
+      "status": "belegt"
+    },
+    {
+      "text": "Subacromial pain syndrome should preferably be treated conservatively.",
+      "quelle": "Diercks R et al. Guideline for diagnosis and treatment of subacromial pain syndrome. Acta Orthop 2014;85(3):314–322",
+      "status": "konsens"
+    }
+  ],
+  "caption": "Shoulder acting up when you lift your arm? Here's your exercise buffet to get started, everything below shoulder height.\n\nNo fixed plan: pick the exercises that feel good and simply skip what doesn't work right now. A mild pull is okay, as long as it doesn't get worse afterwards.\n\nIf something hurts, don't go deeper into the movement.\n\nSave this reel. Part 2 with the advanced selection is coming.",
+  "hashtags": [
+    "#shoulderpain",
+    "#impingement",
+    "#physiotherapy",
+    "#shoulderworkout",
+    "#rotatorcuff"
+  ],
+  "hinweise": [
+    "English version of the German shoulder buffet; same clips and timing."
+  ],
+  "sprache": "en"
+}

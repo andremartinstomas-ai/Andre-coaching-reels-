@@ -104,3 +104,73 @@ d2 = baue("02_schulter_buffet_fortgeschritten", FORTGESCHRITTEN, "Schulter läuf
           "Kurz merken", "Beide Teile\nspeichern", CAP2,
           ["#schulterschmerzen", "#impingement", "#physiotherapie", "#schultertraining", "#krafttraining"])
 print(f"Teil 1: {d1:.1f}s  Teil 2: {d2:.1f}s")
+
+
+# ---------------------------------------------------------------- Englische Versionen
+EN = {
+    "Rolle nach vorn-oben schieben": "Roller slide forward & up", "Außenrotation mit Band halten": "Band external rotation hold",
+    "Außenrotation gegen die Wand": "External rotation into the wall", "Abduktion gegen die Wand": "Abduction into the wall",
+    "Einarmiges Rudern mit Band": "Single-arm band row", "Wand-Liegestütz": "Wall push-up",
+    "Wand-Liegestütz, ein Arm oben": "Wall push-up, one arm high", "Liegestütz auf den Knien": "Knee push-up",
+    "Liegestütz mit Hand auf der Rolle": "Push-up, hand on roller",
+    "Face Pulls": "Face pulls", "Reverse Butterfly": "Reverse fly", "Exzentrische Außenrotation": "Eccentric external rotation",
+    "Exzentrische Innenrotation": "Eccentric internal rotation", "Seitheben": "Lateral raise",
+    "Einarmig über Kopf drücken": "Single-arm overhead press", "Liegestütz": "Push-up", "Liegestütz in den Hund": "Push-up to down dog",
+    "Teil 2": "Part 2", "Nachschlag folgt": "Seconds coming", "Kurz merken": "Remember", "Beide Teile\nspeichern": "Save\nboth parts",
+}
+INFO_EN = [("isometrisch, Arm gestreckt", "isometric, arm straight"), ("isometrisch", "isometric"), ("mit Band", "with band"),
+           ("liegend, langsam ablassen", "lying, lower slowly"), ("sitzend, langsam ablassen", "seated, lower slowly"),
+           ("mehr Streckung im Schultergelenk", "more shoulder extension"), ("schwerer", "harder"),
+           ("pro Seite", "per side"), ("sitzend", "seated"), ("Sek", "sec")]
+SICHER_EN = "If something hurts, don't go deeper into the movement."
+TEXTE_EN = {
+    "01_schulter_buffet_beginner": dict(
+        hook="Cranky shoulder?\n*Help yourself at the exercise buffet*", unter="Only take what feels good",
+        intro="No fixed plan.\nTake what feels good.\n*Skip what doesn't work.*",
+        caption=("Shoulder acting up when you lift your arm? Here's your exercise buffet to get started, everything below shoulder height.\n\n"
+                 "No fixed plan: pick the exercises that feel good and simply skip what doesn't work right now. "
+                 "A mild pull is okay, as long as it doesn't get worse afterwards.\n\n"
+                 + SICHER_EN + "\n\nSave this reel. Part 2 with the advanced selection is coming."),
+        tags=["#shoulderpain", "#impingement", "#physiotherapy", "#shoulderworkout", "#rotatorcuff"]),
+    "02_schulter_buffet_fortgeschritten": dict(
+        hook="Shoulder feeling better?\n*Time for seconds*", unter="Exercise buffet · Part 2",
+        intro="Again, no fixed plan.\nTake what works.\n*Progress at your own pace.*",
+        caption=("Part 2 of the shoulder buffet: the advanced selection, now including overhead work.\n\n"
+                 "Same idea: take what feels good and progress slowly. What doesn't work yet comes later.\n\n"
+                 + SICHER_EN + "\n\nSave both parts."),
+        tags=["#shoulderpain", "#impingement", "#physiotherapy", "#shoulderworkout", "#strengthtraining"]),
+}
+
+
+def englisch(name):
+    d = json.loads((P / "specs" / f"{name}.json").read_text())
+    t = TEXTE_EN[name]
+    d["sprache"] = "en"
+    d["titel"] = name + "_EN"
+    d["ausgabe"] = f"../reels/{name}_EN.mp4"
+    d["hook"]["text"], d["hook"]["unterzeile"] = t["hook"], t["unter"]
+    d["einblendungen"][0]["text"] = t["intro"]
+    for k in d["kapitel"]:
+        k["titel"] = EN[k["titel"]]
+        if k["label"].startswith("Option"):
+            k["label"] = k["label"].replace(" von ", " of ")
+        else:
+            k["label"] = EN[k["label"]]
+        if k.get("info"):
+            for de, en in INFO_EN:
+                k["info"] = k["info"].replace(de, en)
+    for u in d["untertitel_manuell"]:
+        u["text"] = SICHER_EN
+    d["aussagen"] = [
+        {"text": "Exercise therapy is first-line treatment for subacromial shoulder pain; no single best exercise or dose is established.",
+         "quelle": QUELLEN[0]["quelle"], "status": "belegt"},
+        {"text": "Subacromial pain syndrome should preferably be treated conservatively.", "quelle": QUELLEN[1]["quelle"], "status": "konsens"}]
+    d["caption"], d["hashtags"] = t["caption"], t["tags"]
+    d["skript"] = {"hook": t["hook"].replace("*", "").replace("\n", " "),
+                   "aufbau": "Exercise selection instead of a fixed plan.", "payoff": "Exercise buffet to save."}
+    d["hinweise"] = ["English version of the German shoulder buffet; same clips and timing."]
+    (P / "specs" / f"{name}_EN.json").write_text(json.dumps(d, ensure_ascii=False, indent=2))
+
+
+for n in TEXTE_EN:
+    englisch(n)
