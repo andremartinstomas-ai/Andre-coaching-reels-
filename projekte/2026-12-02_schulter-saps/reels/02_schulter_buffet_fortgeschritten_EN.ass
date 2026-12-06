@@ -23,7 +23,7 @@ Style: Fuss,Inter Medium,34,&H18FFFFFF,&H18FFFFFF,&H00000000,&H90000000,0,0,0,0,
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 5,0:00:00.00,0:00:03.00,Hook,,0,0,0,,{\an8\pos(540,426)\fscx118\fscy118\t(0,140,\fscx100\fscy100)\fad(60,120)\fs111\q2}SHOULDER GETTING BETTER?
 Dialogue: 5,0:00:00.00,0:00:03.00,Hook,,0,0,0,,{\an8\pos(540,522)\fscx118\fscy118\t(0,140,\fscx100\fscy100)\fad(60,120)\fs111\q2}{\c&H0000B8F8}8 EXERCISES FOR YOUR NEXT STEP{\c&H00FFFFFF&}
-Dialogue: 5,0:00:00.00,0:00:03.00,HookUnter,,0,0,0,,{\an8\pos(540,645)\fscx118\fscy118\t(0,140,\fscx100\fscy100)\fad(60,120)\q2}INCLUDING OVERHEAD · JUST PICK WHAT FEELS GOOD
+Dialogue: 5,0:00:00.00,0:00:03.00,HookUnter,,0,0,0,,{\an8\pos(540,645)\fscx118\fscy118\t(0,140,\fscx100\fscy100)\fad(60,120)\q2}JUST PICK WHAT FEELS GOOD
 Dialogue: 4,0:00:03.00,0:00:05.60,Fakt,,0,0,0,,{\an8\pos(540,700)\fad(120,120)\fs118}NO FIXED PLAN.
 Dialogue: 4,0:00:03.00,0:00:05.60,Fakt,,0,0,0,,{\an8\pos(540,801)\fad(120,120)\fs118}TAKE WHAT WORKS.
 Dialogue: 4,0:00:03.00,0:00:05.60,Fakt,,0,0,0,,{\an8\pos(540,903)\fad(120,120)\fs118}{\c&H0000B8F8}PROGRESS AT YOUR OWN PACE.{\c&H00FFFFFF&}
