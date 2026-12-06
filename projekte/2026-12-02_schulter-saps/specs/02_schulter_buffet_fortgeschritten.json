@@ -9,7 +9,7 @@
   },
   "hook": {
     "text": "Schulter wird besser?\n*8 Übungen für den nächsten Schritt*",
-    "unterzeile": "Nimm nur, was sich gut anfühlt",
+    "unterzeile": "Teil 2 · Nimm nur, was sich gut anfühlt",
     "dauer": 3.0,
     "animation": "slam",
     "punch_in": true,
