@@ -91,16 +91,16 @@ CAP1 = ("Schulter zickt beim Heben? Hier ist dein Übungs-Buffet für den Einsti
         "Ein leichtes Ziehen ist okay, solange es danach nicht schlimmer wird.\n\n"
         "Wenn etwas wehtut, nicht tiefer in die Bewegung gehen.\n\n"
         "Speicher dir das Reel. Teil 2 mit der fortgeschrittenen Auswahl kommt.")
-CAP2 = ("Teil 2 vom Schulter-Buffet: die fortgeschrittene Auswahl, jetzt auch mit Übungen über Kopf.\n\n"
-        "Gleiches Prinzip: Nimm, was sich gut anfühlt, und steigere langsam. Was noch nicht geht, kommt später.\n\n"
+CAP2 = ("Deine Schulter wird besser und du willst mehr? Hier ist dein Übungs-Buffet für den nächsten Schritt, jetzt auch mit Übungen über Kopf.\n\n"
+        "Kein fester Plan: Nimm, was sich gut anfühlt, und steigere langsam. Was noch nicht geht, kommt später.\n\n"
         "Wenn etwas wehtut, nicht tiefer in die Bewegung gehen.\n\n"
-        "Speicher dir beide Teile.")
+        "Speicher dir das Reel. Teil 1 für den Einstieg findest du auf meinem Profil.")
 d1 = baue("01_schulter_buffet_beginner", BEGINNER, "Schulter zickt?\n*Bedien dich am Übungs-Buffet*",
           "Nimm nur, was sich gut anfühlt", "Kein fester Plan.\nNimm, was sich gut anfühlt.\n*Was nicht geht, lässt du weg.*",
           "Teil 2", "Nachschlag folgt", CAP1,
           ["#schulterschmerzen", "#impingement", "#physiotherapie", "#schultertraining", "#rotatorenmanschette"])
-d2 = baue("02_schulter_buffet_fortgeschritten", FORTGESCHRITTEN, "Schulter läuft wieder?\n*Zeit für Nachschlag*",
-          "Übungs-Buffet · Teil 2", "Wieder kein fester Plan.\nNimm, was geht.\n*Steigere in deinem Tempo.*",
+d2 = baue("02_schulter_buffet_fortgeschritten", FORTGESCHRITTEN, "Schulter wird besser?\n*8 Übungen für den nächsten Schritt*",
+          "Auch über Kopf · nimm, was sich gut anfühlt", "Kein fester Plan.\nNimm, was geht.\n*Steigere in deinem Tempo.*",
           "Kurz merken", "Beide Teile\nspeichern", CAP2,
           ["#schulterschmerzen", "#impingement", "#physiotherapie", "#schultertraining", "#krafttraining"])
 print(f"Teil 1: {d1:.1f}s  Teil 2: {d2:.1f}s")
@@ -133,11 +133,11 @@ TEXTE_EN = {
                  + SICHER_EN + "\n\nSave this reel. Part 2 with the advanced selection is coming."),
         tags=["#shoulderpain", "#impingement", "#physiotherapy", "#shoulderworkout", "#rotatorcuff"]),
     "02_schulter_buffet_fortgeschritten": dict(
-        hook="Shoulder feeling better?\n*Time for seconds*", unter="Exercise buffet · Part 2",
-        intro="Again, no fixed plan.\nTake what works.\n*Progress at your own pace.*",
-        caption=("Part 2 of the shoulder buffet: the advanced selection, now including overhead work.\n\n"
-                 "Same idea: take what feels good and progress slowly. What doesn't work yet comes later.\n\n"
-                 + SICHER_EN + "\n\nSave both parts."),
+        hook="Shoulder getting better?\n*8 exercises for your next step*", unter="Including overhead · just pick what feels good",
+        intro="No fixed plan.\nTake what works.\n*Progress at your own pace.*",
+        caption=("Shoulder getting better and you want more? Here's your exercise buffet for the next step, now including overhead work.\n\n"
+                 "No fixed plan: take what feels good and progress slowly. What doesn't work yet comes later.\n\n"
+                 + SICHER_EN + "\n\nSave this reel. Part 1 for getting started is on my profile."),
         tags=["#shoulderpain", "#impingement", "#physiotherapy", "#shoulderworkout", "#strengthtraining"]),
 }
 

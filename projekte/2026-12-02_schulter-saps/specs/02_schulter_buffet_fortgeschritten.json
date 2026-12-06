@@ -3,13 +3,13 @@
   "ausgabe": "../reels/02_schulter_buffet_fortgeschritten.mp4",
   "uebung": true,
   "skript": {
-    "hook": "Schulter läuft wieder? Zeit für Nachschlag",
+    "hook": "Schulter wird besser? 8 Übungen für den nächsten Schritt",
     "aufbau": "Übungsauswahl statt fester Plan: jede Option mit Dosierung, man nimmt, was sich gut anfühlt.",
     "payoff": "Fertiges Übungs-Buffet zum Speichern."
   },
   "hook": {
-    "text": "Schulter läuft wieder?\n*Zeit für Nachschlag*",
-    "unterzeile": "Übungs-Buffet · Teil 2",
+    "text": "Schulter wird besser?\n*8 Übungen für den nächsten Schritt*",
+    "unterzeile": "Auch über Kopf · nimm, was sich gut anfühlt",
     "dauer": 3.0,
     "animation": "slam",
     "punch_in": true,
@@ -89,7 +89,7 @@
     {
       "start": 3.0,
       "ende": 5.6,
-      "text": "Wieder kein fester Plan.\nNimm, was geht.\n*Steigere in deinem Tempo.*",
+      "text": "Kein fester Plan.\nNimm, was geht.\n*Steigere in deinem Tempo.*",
       "y": 700
     }
   ],
@@ -178,7 +178,7 @@
       "status": "konsens"
     }
   ],
-  "caption": "Teil 2 vom Schulter-Buffet: die fortgeschrittene Auswahl, jetzt auch mit Übungen über Kopf.\n\nGleiches Prinzip: Nimm, was sich gut anfühlt, und steigere langsam. Was noch nicht geht, kommt später.\n\nWenn etwas wehtut, nicht tiefer in die Bewegung gehen.\n\nSpeicher dir beide Teile.",
+  "caption": "Deine Schulter wird besser und du willst mehr? Hier ist dein Übungs-Buffet für den nächsten Schritt, jetzt auch mit Übungen über Kopf.\n\nKein fester Plan: Nimm, was sich gut anfühlt, und steigere langsam. Was noch nicht geht, kommt später.\n\nWenn etwas wehtut, nicht tiefer in die Bewegung gehen.\n\nSpeicher dir das Reel. Teil 1 für den Einstieg findest du auf meinem Profil.",
   "hashtags": [
     "#schulterschmerzen",
     "#impingement",

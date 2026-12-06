@@ -3,13 +3,13 @@
   "ausgabe": "../reels/02_schulter_buffet_fortgeschritten_EN.mp4",
   "uebung": true,
   "skript": {
-    "hook": "Shoulder feeling better? Time for seconds",
+    "hook": "Shoulder getting better? 8 exercises for your next step",
     "aufbau": "Exercise selection instead of a fixed plan.",
     "payoff": "Exercise buffet to save."
   },
   "hook": {
-    "text": "Shoulder feeling better?\n*Time for seconds*",
-    "unterzeile": "Exercise buffet · Part 2",
+    "text": "Shoulder getting better?\n*8 exercises for your next step*",
+    "unterzeile": "Including overhead · just pick what feels good",
     "dauer": 3.0,
     "animation": "slam",
     "punch_in": true,
@@ -89,7 +89,7 @@
     {
       "start": 3.0,
       "ende": 5.6,
-      "text": "Again, no fixed plan.\nTake what works.\n*Progress at your own pace.*",
+      "text": "No fixed plan.\nTake what works.\n*Progress at your own pace.*",
       "y": 700
     }
   ],
@@ -178,7 +178,7 @@
       "status": "konsens"
     }
   ],
-  "caption": "Part 2 of the shoulder buffet: the advanced selection, now including overhead work.\n\nSame idea: take what feels good and progress slowly. What doesn't work yet comes later.\n\nIf something hurts, don't go deeper into the movement.\n\nSave both parts.",
+  "caption": "Shoulder getting better and you want more? Here's your exercise buffet for the next step, now including overhead work.\n\nNo fixed plan: take what feels good and progress slowly. What doesn't work yet comes later.\n\nIf something hurts, don't go deeper into the movement.\n\nSave this reel. Part 1 for getting started is on my profile.",
   "hashtags": [
     "#shoulderpain",
     "#impingement",

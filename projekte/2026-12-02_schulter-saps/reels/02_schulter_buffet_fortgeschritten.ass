@@ -21,10 +21,10 @@ Style: Fuss,Inter Medium,34,&H18FFFFFF,&H18FFFFFF,&H00000000,&H90000000,0,0,0,0,
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 5,0:00:00.00,0:00:03.00,Hook,,0,0,0,,{\an8\pos(540,398)\fscx118\fscy118\t(0,140,\fscx100\fscy100)\fad(60,120)\fs144\q2}SCHULTER LÄUFT WIEDER?
-Dialogue: 5,0:00:00.00,0:00:03.00,Hook,,0,0,0,,{\an8\pos(540,522)\fscx118\fscy118\t(0,140,\fscx100\fscy100)\fad(60,120)\fs144\q2}{\c&H0000B8F8}ZEIT FÜR NACHSCHLAG{\c&H00FFFFFF&}
-Dialogue: 5,0:00:00.00,0:00:03.00,HookUnter,,0,0,0,,{\an8\pos(540,673)\fscx118\fscy118\t(0,140,\fscx100\fscy100)\fad(60,120)\q2}ÜBUNGS-BUFFET · TEIL 2
-Dialogue: 4,0:00:03.00,0:00:05.60,Fakt,,0,0,0,,{\an8\pos(540,700)\fad(120,120)\fs118}WIEDER KEIN FESTER PLAN.
+Dialogue: 5,0:00:00.00,0:00:03.00,Hook,,0,0,0,,{\an8\pos(540,441)\fscx118\fscy118\t(0,140,\fscx100\fscy100)\fad(60,120)\fs94\q2}SCHULTER WIRD BESSER?
+Dialogue: 5,0:00:00.00,0:00:03.00,Hook,,0,0,0,,{\an8\pos(540,522)\fscx118\fscy118\t(0,140,\fscx100\fscy100)\fad(60,120)\fs94\q2}{\c&H0000B8F8}8 ÜBUNGEN FÜR DEN NÄCHSTEN SCHRITT{\c&H00FFFFFF&}
+Dialogue: 5,0:00:00.00,0:00:03.00,HookUnter,,0,0,0,,{\an8\pos(540,630)\fscx118\fscy118\t(0,140,\fscx100\fscy100)\fad(60,120)\q2}AUCH ÜBER KOPF · NIMM, WAS SICH GUT ANFÜHLT
+Dialogue: 4,0:00:03.00,0:00:05.60,Fakt,,0,0,0,,{\an8\pos(540,700)\fad(120,120)\fs118}KEIN FESTER PLAN.
 Dialogue: 4,0:00:03.00,0:00:05.60,Fakt,,0,0,0,,{\an8\pos(540,801)\fad(120,120)\fs118}NIMM, WAS GEHT.
 Dialogue: 4,0:00:03.00,0:00:05.60,Fakt,,0,0,0,,{\an8\pos(540,903)\fad(120,120)\fs118}{\c&H0000B8F8}STEIGERE IN DEINEM TEMPO.{\c&H00FFFFFF&}
 Dialogue: 1,0:00:00.00,0:00:47.30,Form,,0,0,0,,{\an7\pos(85,30)\c&H00FFFFFF\alpha&H50&\bord0\shad0\p1}m 0 0 l 102 0 102 8 0 8{\p0}
