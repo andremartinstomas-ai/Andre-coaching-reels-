@@ -1,0 +1,2 @@
+Courier Prime (Alan Dague-Greene / Quote-Unquote Apps), SIL Open Font License 1.1, https://openfontlicense.org
+Quelle: npm @fontsource/courier-prime
