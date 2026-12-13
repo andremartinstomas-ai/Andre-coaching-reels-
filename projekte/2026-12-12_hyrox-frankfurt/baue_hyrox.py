@@ -30,6 +30,7 @@ for k, x in enumerate(SPLITS):
 assert abs(UHR[-1] - ENDZEIT) < 0.01
 
 KL = 64
+RACE_UHR = False  # André 13.12.: mitlaufende Uhr weg
 STATIONEN = ["skierg", "sled push", "sled pull", "burpee broad jump", "rowing", "farmers carry",
              "sandbag lunges", "wall balls"]
 
@@ -80,7 +81,7 @@ def segment(i, s, tmp):
     vf.append(f"fps={FPS}")
     if halten:
         vf.append(f"tpad=stop_mode=clone:stop_duration={halten}")
-    if "bein" in o or "uhr" in o:
+    if RACE_UHR and ("bein" in o or "uhr" in o):
         if "uhr" in o:
             c0, c1 = o["uhr"]
         else:
