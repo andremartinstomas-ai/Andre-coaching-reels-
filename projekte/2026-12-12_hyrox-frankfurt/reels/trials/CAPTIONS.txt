@@ -24,8 +24,8 @@ Text: "Anatomie eines Burpee Broad Jumps nach 30 Minuten Hyrox" -> "1. Hinlegen"
 Caption: Schritt 2 dauert bei jedem Burpee ein bisschen länger. Welche Station hasst du am meisten?
 #hyrox #burpees #hyroxtraining #fitness #physio
 
-05_pov_physio (19 s)
-Text: "POV: Du bist Physio und läufst Hyrox" (Anfang) -> Clips ohne Text -> "Ich brauche selbst einen Physio" (Ende)
+05_pov_physio (10 s)
+Text: "POV: Du bist Physio und läufst Hyrox" (Anfang) -> Clips ohne Text -> "und brauchst am Ende selbst einen Physio" (Ende)
 Caption: Ich erzähl meinen Patienten jeden Tag was von Pacing und Belastung dosieren. Und dann kommt Hyrox. Markier jemanden, der genauso trainiert.
 #hyrox #physiotherapie #hyroxfrankfurt #fitness #physio
 

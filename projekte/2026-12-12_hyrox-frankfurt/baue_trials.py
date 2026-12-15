@@ -108,14 +108,13 @@ REELS = {
                                              z=1.3, m=(0.45, 0.58), tempo=1.5),
 
     # 5) POV Physio
-    "05_pov_physio": beats("09 01 28", 0.2, [(2.2, zeilen("POV: Du bist Physio", "und läufst Hyrox")),
-                                              (2.0, [])])
-                     + [s(PUSH, []),
-                        s(RUN3, []),
-                        s(BBJ_LIEGEN, []),
-                        s(WB, []),
-                        s(ZIEL, []),
-                        s(LIEGEN, zeilen("Ich brauche selbst", "einen Physio"))],
+    "05_pov_physio": beats("09 01 28", 0.2, [(2.0, zeilen("POV: Du bist Physio", "und läufst Hyrox"))])
+                     + [s(mit(PUSH, d=1.0), []),
+                        s(mit(RUN3, d=1.0), []),
+                        s(mit(BBJ_LIEGEN, d=1.1), []),
+                        s(mit(WB, d=1.0), []),
+                        s(mit(ZIEL, d=1.2, a=3.4), []),
+                        s(mit(LIEGEN, d=3.0), zeilen("und brauchst am Ende", "selbst einen Physio"))],
 
     # 6) Stationen von schnell bis langsam
     "06_stationen_ranking": [s(mit(RUN1, d=2.2), zeilen("Meine 8 Hyrox-Stationen", "von schnell bis langsam"))]
