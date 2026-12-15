@@ -108,13 +108,14 @@ REELS = {
                                              z=1.3, m=(0.45, 0.58), tempo=1.5),
 
     # 5) POV Physio
-    "05_pov_physio": [s(RUN1, zeilen("POV: Du bist Physio", "und läufst Hyrox")),
-                      s(PUSH, zeilen(f"Minute {minute('09 12 44', 9.6)}:", "Ich achte auf meine Haltung")),
-                      s(RUN3, zeilen(f"Minute {minute('09 18 39', 2.4)}:", "Ich achte auf meine Lauftechnik")),
-                      s(BBJ_LIEGEN, zeilen(f"Minute {minute('09 32 11', 0.6)}:", "Ich achte auf gar nichts mehr")),
-                      s(WB, zeilen(f"Minute {minute('10 05 02', 1.0)}:", "Technik? Kenn ich nicht")),
-                      s(ZIEL, zeilen("Minute 70:")),
-                      s(LIEGEN, zeilen("Ich brauche selbst", "einen Physio"))],
+    "05_pov_physio": beats("09 01 28", 0.2, [(2.2, zeilen("POV: Du bist Physio", "und läufst Hyrox")),
+                                              (2.0, zeilen("Minute 2:", "Bloß nicht overpacen.", "Sag ich meinen Patienten auch."))])
+                     + [s(PUSH, zeilen(f"Minute {minute('09 12 44', 9.6)}:", "Belastung dosieren.", "Theoretisch.")),
+                        s(RUN3, zeilen(f"Minute {minute('09 18 39', 2.4)}:", "Ø 4:08 pro km.", "So viel zum Thema overpacen.")),
+                        s(BBJ_LIEGEN, zeilen(f"Minute {minute('09 32 11', 0.6)}:", "Pausen gehören", "zum Training dazu.")),
+                        s(WB, zeilen(f"Minute {minute('10 05 02', 1.0)}:", "Schmerz ist ein Signal.", "Meins ist gerade sehr laut.")),
+                        s(ZIEL, zeilen("Minute 70:")),
+                        s(LIEGEN, zeilen("Ich brauche selbst", "einen Physio"))],
 
     # 6) Stationen von schnell bis langsam
     "06_stationen_ranking": [s(mit(RUN1, d=2.2), zeilen("Meine 8 Hyrox-Stationen", "von schnell bis langsam"))]
