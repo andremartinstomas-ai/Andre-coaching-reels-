@@ -90,7 +90,7 @@ def letterbox(tmp, n, uhr, a, d, mitte, z=(1.0, 1.15), tempo=1.0, hoehe=608):
 
 VORLAGE = os.path.join(HIER, "vorlagen_roh")
 # Instagram-Handles der Repost-Seiten im 720x1280-Original: (x, y, w, h, von, bis)
-LOGO_GOAT = [(592, 318, 110, 100, 0, 99)]
+LOGO_GOAT = [(536, 318, 168, 100, 0, 99)]
 LOGO_BACKFLIP = [(505, 318, 195, 100, 0, 9.1), (48, 690, 165, 102, 9.1, 99)]
 
 
