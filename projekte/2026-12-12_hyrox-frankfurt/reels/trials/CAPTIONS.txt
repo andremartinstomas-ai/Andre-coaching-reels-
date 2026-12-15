@@ -25,7 +25,7 @@ Caption: Schritt 2 dauert bei jedem Burpee ein bisschen länger. Welche Station 
 #hyrox #burpees #hyroxtraining #fitness #physio
 
 05_pov_physio (19 s)
-Text: "POV: Du bist Physio und läufst Hyrox" -> "Minute 2: Bloß nicht overpacen. Sag ich meinen Patienten auch." -> "Minute 13: Belastung dosieren. Theoretisch." -> "Minute 19: Ø 4:08 pro km. So viel zum Thema overpacen." -> "Minute 33: Pausen gehören zum Training dazu." -> "Minute 66: Schmerz ist ein Signal. Meins ist gerade sehr laut." -> "Minute 70:" -> "Ich brauche selbst einen Physio"
+Text: "POV: Du bist Physio und läufst Hyrox" (Anfang) -> Clips ohne Text -> "Ich brauche selbst einen Physio" (Ende)
 Caption: Ich erzähl meinen Patienten jeden Tag was von Pacing und Belastung dosieren. Und dann kommt Hyrox. Markier jemanden, der genauso trainiert.
 #hyrox #physiotherapie #hyroxfrankfurt #fitness #physio
 

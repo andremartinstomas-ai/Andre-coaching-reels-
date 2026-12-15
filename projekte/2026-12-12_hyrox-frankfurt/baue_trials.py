@@ -109,12 +109,12 @@ REELS = {
 
     # 5) POV Physio
     "05_pov_physio": beats("09 01 28", 0.2, [(2.2, zeilen("POV: Du bist Physio", "und läufst Hyrox")),
-                                              (2.0, zeilen("Minute 2:", "Bloß nicht overpacen.", "Sag ich meinen Patienten auch."))])
-                     + [s(PUSH, zeilen(f"Minute {minute('09 12 44', 9.6)}:", "Belastung dosieren.", "Theoretisch.")),
-                        s(RUN3, zeilen(f"Minute {minute('09 18 39', 2.4)}:", "Ø 4:08 pro km.", "So viel zum Thema overpacen.")),
-                        s(BBJ_LIEGEN, zeilen(f"Minute {minute('09 32 11', 0.6)}:", "Pausen gehören", "zum Training dazu.")),
-                        s(WB, zeilen(f"Minute {minute('10 05 02', 1.0)}:", "Schmerz ist ein Signal.", "Meins ist gerade sehr laut.")),
-                        s(ZIEL, zeilen("Minute 70:")),
+                                              (2.0, [])])
+                     + [s(PUSH, []),
+                        s(RUN3, []),
+                        s(BBJ_LIEGEN, []),
+                        s(WB, []),
+                        s(ZIEL, []),
                         s(LIEGEN, zeilen("Ich brauche selbst", "einen Physio"))],
 
     # 6) Stationen von schnell bis langsam
