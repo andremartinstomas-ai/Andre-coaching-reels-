@@ -114,7 +114,13 @@ def seg_rueck(tmp, n, uhr, a, d, z=(1.0, 1.0), m=((0.5, 0.5), (0.5, 0.5))):
     return out, D
 
 
-def fertig(tmp, name, teile, texte, ton=None):
+# Dunkler, epischer Look (André 15.12.: „episch, aber nicht zu extrem“): dunkler, mehr Kontrast, etwas entsättigt,
+# Schatten leicht kühl, Lichter leicht warm, sanfte Vignette
+EPISCH = ("eq=contrast=1.12:brightness=-0.05:saturation=0.82:gamma=0.9,"
+          "colorbalance=rs=-0.04:bs=0.04:rh=0.03:bh=-0.02,vignette=angle=PI/4.5")
+
+
+def fertig(tmp, name, teile, texte, ton=None, look=None):
     """teile: [(pfad, dauer)], texte: [(PIL-Bild, von, bis)] -> MP4 (stumm) + Cover.
     ton = Vorlagen-Datei: zusätzlich '_mit_originalton.mp4' nur zum Prüfen, ob der Schnitt zum Sound passt."""
     liste = os.path.join(tmp, f"{name}.txt")
@@ -123,6 +129,8 @@ def fertig(tmp, name, teile, texte, ton=None):
     subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", liste,
                     "-c", "copy", roh], check=True)
     ein, fc, vor = ["-i", roh], [], "[0:v]"
+    if look:
+        fc.append(f"[0:v]{look}[g]"); vor = "[g]"
     for k, (bild, t0, t1) in enumerate(texte):
         p = os.path.join(tmp, f"{name}_t{k}.png"); bild.save(p)
         ein += ["-loop", "1", "-i", p]
@@ -130,7 +138,7 @@ def fertig(tmp, name, teile, texte, ton=None):
         vor = f"[v{k}]"
     total = sum(d for _, d in teile)
     ziel = os.path.join(ZIEL, f"{name}.mp4")
-    if not texte:
+    if not fc:
         fc, vor = ["[0:v]null[v0]"], "[v0]"
     subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", *ein, "-f", "lavfi",
                     "-i", "anullsrc=r=48000:cl=stereo", "-filter_complex", ";".join(fc), "-map", vor,
@@ -207,7 +215,7 @@ def kukla(tmp):
     for j, ((uhr, a), d) in enumerate(zip(VOR, dauern[k:])):
         z, m = KAMERA[j % 3]
         teile.append(seg(tmp, 80 + j, uhr, a, d, z, m))
-    fertig(tmp, "4_kukla_rewind", teile, [], ton="kukla.mov")
+    fertig(tmp, "4_kukla_rewind", teile, [], ton="kukla.mov", look=EPISCH)
 
 
 REELS = {"1": goat, "2": rest_day, "3": wall_balls, "4": kukla}
