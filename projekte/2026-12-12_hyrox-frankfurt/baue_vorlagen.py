@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Vier virale Vorlagen mit Andrés Hyrox-Material nachgestellt (André, 15.12.):
-1 goat        – Kind „It's a f*cking goat“ → Schnitt auf André beim Laufen (Ton: Original-Audio in Instagram)
+"""Vier virale Vorlagen mit Andrés Hyrox-Material (André, 15.12.): Original-Clips der Vorlage bleiben,
+nur die Clips der Influencer werden durch Andrés Material ersetzt.
+1 goat        – Original: Kind „It's a f*cking goat“ (0–5,8 s) → André beim Laufen statt des Läufers
 2 rest_day    – „Ausdauertraining hat mir gezeigt, dass ins Gym gehen eigentlich wie ein Rest Day ist.“
-3 wall_balls  – „Then I realized why I can't do unbroken wall balls“ → „There's a man in the back of this place“
-4 tipps       – Schnelle Montage im Stil Alex Kukla, darüber Andrés Hyrox-Tipps
-Länge und Schnittpunkte wie die Vorlagen, damit der Original-Sound in Instagram passt.
+3 wall_balls  – André bei den Wall Balls + Text → Original: „There's a man in the back of this place“
+4 kukla       – Schnelle Hyrox-Montage im Kukla-Schnitt: bis 15,68 s rückwärts (Ziel → Start), dann vorwärts
+Länge und Schnittpunkte wie die Vorlagen, damit der Original-Sound in Instagram synchron läuft.
+Fremde Instagram-Handles (Repost-Seiten) werden aus den übernommenen Clips retuschiert.
+Ausgabe stumm + „_mit_originalton“ nur zum Prüfen der Synchronität.
 Aufruf: python3 baue_vorlagen.py [--vorschau] [nur=1,3]"""
 import os, subprocess, sys, tempfile
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -85,8 +88,35 @@ def letterbox(tmp, n, uhr, a, d, mitte, z=(1.0, 1.15), tempo=1.0, hoehe=608):
     return out, D
 
 
-def fertig(tmp, name, teile, texte):
-    """teile: [(pfad, dauer)], texte: [(PIL-Bild, von, bis)] -> MP4 + Cover, stumm (Sound kommt in Instagram)."""
+VORLAGE = os.path.join(HIER, "vorlagen_roh")
+# Instagram-Handles der Repost-Seiten im 720x1280-Original: (x, y, w, h, von, bis)
+LOGO_GOAT = [(592, 318, 110, 100, 0, 99)]
+LOGO_BACKFLIP = [(505, 318, 195, 100, 0, 9.1), (48, 690, 165, 102, 9.1, 99)]
+
+
+def vorlage(tmp, n, datei, a, d, logos):
+    """Clip aus der Vorlage übernehmen: auf 1080x1920 hochrechnen, fremde Handles retuschieren."""
+    vf = [f"delogo=x={x}:y={y}:w={w}:h={h}:enable='between(t,{t0 - a},{t1 - a})'" for x, y, w, h, t0, t1 in logos]
+    vf += [f"fps={FPS}", f"scale={W}:{H}:flags=lanczos", "unsharp=5:5:0.4", "setsar=1", f"trim=duration={d}",
+           "setpts=PTS-STARTPTS"]
+    out = os.path.join(tmp, f"vl{n:02d}.mp4")
+    subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-ss", str(a), "-t", str(d + 0.1),
+                    "-i", os.path.join(VORLAGE, datei), "-vf", ",".join(vf), "-an", *ENC, out], check=True)
+    return out, d
+
+
+def seg_rueck(tmp, n, uhr, a, d, z=(1.0, 1.0), m=((0.5, 0.5), (0.5, 0.5))):
+    """Wie seg, aber rückwärts abgespielt."""
+    p, D = seg(tmp, n, uhr, a, d, z, m)
+    out = p.replace(".mp4", "_r.mp4")
+    subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", p, "-vf", "reverse", "-an", *ENC, out],
+                   check=True)
+    return out, D
+
+
+def fertig(tmp, name, teile, texte, ton=None):
+    """teile: [(pfad, dauer)], texte: [(PIL-Bild, von, bis)] -> MP4 (stumm) + Cover.
+    ton = Vorlagen-Datei: zusätzlich '_mit_originalton.mp4' nur zum Prüfen, ob der Schnitt zum Sound passt."""
     liste = os.path.join(tmp, f"{name}.txt")
     open(liste, "w").write("".join(f"file '{p}'\n" for p, _ in teile))
     roh = os.path.join(tmp, f"{name}_roh.mp4")
@@ -100,33 +130,28 @@ def fertig(tmp, name, teile, texte):
         vor = f"[v{k}]"
     total = sum(d for _, d in teile)
     ziel = os.path.join(ZIEL, f"{name}.mp4")
-    fc = ";".join(fc) if fc else "[0:v]null[v0]"
     if not texte:
-        vor = "[v0]"
+        fc, vor = ["[0:v]null[v0]"], "[v0]"
     subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", *ein, "-f", "lavfi",
-                    "-i", "anullsrc=r=48000:cl=stereo", "-filter_complex", fc, "-map", vor,
+                    "-i", "anullsrc=r=48000:cl=stereo", "-filter_complex", ";".join(fc), "-map", vor,
                     "-map", f"{len(texte) + 1}:a", "-t", f"{total:.3f}", *ENC, "-c:a", "aac", "-b:a", "128k",
                     "-movflags", "+faststart", ziel], check=True)
     subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-ss", "0.5", "-i", ziel, "-frames:v", "1",
                     ziel.replace(".mp4", ".cover.jpg")], check=True)
+    if ton:
+        subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", ziel, "-i", os.path.join(VORLAGE, ton),
+                        "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-t",
+                        f"{total:.3f}", "-movflags", "+faststart", ziel.replace(".mp4", "_mit_originalton.mp4")],
+                       check=True)
     print(f"-> {name} ({total:.1f}s)")
 
 
 # ---------- 1: Goat ----------
 def goat(tmp):
-    teile = [seg(tmp, 10, "09 10 01", 0.3, 5.8, (1.0, 1.08), ((0.5, 0.45), (0.5, 0.45))),   # Blick „nach draußen“
+    teile = [vorlage(tmp, 10, "goat.mov", 0.0, 5.8, LOGO_GOAT),                              # Kind (Original)
              seg(tmp, 11, "09 01 28", 0.0, 4.3, (1.15, 1.15), ((0.55, 0.55), (0.62, 0.55))),  # André läuft vorbei
              seg(tmp, 12, "09 18 39", 0.6, 4.7, (1.2, 1.1), ((0.6, 0.5), (0.7, 0.55)))]
-    A = ["IT'S", "A", "F*CKING", "GOAT."]
-    B = ["IT'S", "JUST", "A", "GOAT."]
-    texte = [(karaoke(A, 2), 0.0, 0.15), (karaoke(A, 3), 0.15, 0.95),
-             (karaoke(["OUTSIDE."], 0), 0.95, 1.75),
-             (karaoke(B, 0), 1.75, 1.95), (karaoke(B, 1), 1.95, 2.3), (karaoke(B, 2), 2.3, 2.4),
-             (karaoke(B, 3), 2.4, 3.0),
-             (karaoke(["NO."], 0), 3.0, 4.55),
-             (karaoke(A, 0), 4.55, 4.75), (karaoke(A, 1), 4.75, 4.9), (karaoke(A, 2), 4.9, 5.3),
-             (karaoke(A, 3), 5.3, 6.1)]
-    fertig(tmp, "1_goat", teile, texte)
+    fertig(tmp, "1_goat", teile, [], ton="goat.mov")
 
 
 # ---------- 2: Rest Day ----------
@@ -136,59 +161,56 @@ def rest_day(tmp):
              seg(tmp, 22, "09 01 28", 2.2, 1.6, (1.1, 1.15), ((0.55, 0.55), (0.6, 0.55)))]
     txt = block(["Ausdauertraining hat", "mir gezeigt, dass ins", "Gym gehen eigentlich", "wie ein Rest Day ist."],
                 SERIF, 50, 960, abstand=1.12)
-    fertig(tmp, "2_rest_day", teile, [(txt, 0.0, 7.87)])
+    fertig(tmp, "2_rest_day", teile, [(txt, 0.0, 7.87)], ton="rest_day.mov")
 
 
 # ---------- 3: Wall Balls ----------
 def wall_balls(tmp):
     teile = [seg(tmp, 30, "10 05 02", 0.0, 6.57, (1.0, 1.06), ((0.5, 0.45), (0.5, 0.45))),
-             letterbox(tmp, 31, "10 05 02", 6.4, 4.5, ((0.42, 0.62), (0.36, 0.62)), z=(1.0, 1.25), tempo=0.54)]
-    txt = block(["Then I realized why I can't do", "unbroken wall balls"], INTER_M, 46, 690, abstand=1.2)
-    fertig(tmp, "3_wall_balls", teile, [(txt, 0.0, 6.57)])
+             vorlage(tmp, 31, "backflip.mov", 6.57, 4.38, LOGO_BACKFLIP)]               # „There's a man …“ (Original)
+    txt = block(["Then I realized why I can't do", "100 wall balls unbroken"], INTER_M, 46, 690, abstand=1.2)
+    fertig(tmp, "3_wall_balls", teile, [(txt, 0.0, 6.57)], ton="backflip.mov")
 
 
-# ---------- 4: Tipps-Montage ----------
-TIPPS = [  # (Tipp, Clips [(uhr, start)])
-    (["Tipp 1:", "Lauf den ersten Kilometer", "langsamer, als du willst"],
-     [("09 01 28", 0.3), ("09 18 39", 2.4), ("09 01 28", 2.4), ("09 20 17", 0.2), ("09 18 39", 4.0),
-      ("09 50 28", 3.8), ("09 47 53", 1.0), ("09 01 28", 1.2), ("09 01 28", 3.5)]),
-    (["Tipp 2:", "Trainier die Stationen müde,", "nicht frisch"],
-     [("09 03 38", 0.5), ("09 12 44", 9.6), ("09 20 45", 1.0), ("09 32 11", 10.9), ("09 39 30", 0.0),
-      ("09 03 38", 6.0), ("09 12 44", 5.0), ("09 41 31", 1.0), ("09 32 11", 12.5)]),
-    (["Tipp 3:", "Teil die 100 Wall Balls vorher", "in feste Sätze ein"],
-     [("10 05 02", 1.0), ("10 05 02", 2.2), ("10 05 02", 3.4), ("10 05 02", 4.6), ("10 05 02", 5.8),
-      ("10 05 02", 7.0), ("10 05 02", 0.3), ("10 05 02", 3.9), ("10 05 02", 8.0)]),
-    (["Tipp 4:", "In der Roxzone nicht gehen.", "Die Zeit läuft mit."],
-     [("09 50 28", 0.5), ("09 47 53", 17.2), ("09 20 17", 4.5), ("09 50 28", 8.0), ("09 47 53", 20.0),
-      ("09 18 39", 1.0), ("09 50 28", 11.0), ("09 47 53", 5.0), ("09 20 17", 5.8)]),
-    (["Tipp 5:", "Sled: tief bleiben,", "kurze, schnelle Schritte"],
-     [("09 12 44", 2.0), ("09 20 45", 2.5), ("09 12 44", 7.0), ("09 20 45", 4.0), ("09 12 44", 10.6),
-      ("09 15 00", 3.0), ("09 12 44", 4.5), ("09 15 00", 9.0), ("09 20 45", 5.2)]),
-]
-TAKT = 0.56          # Schnitt-Takt der Vorlage (~0,5–0,6 s)
-ZOOMS = [((1.15, 1.25), ((0.5, 0.5), (0.5, 0.52))), ((1.25, 1.15), ((0.5, 0.55), (0.52, 0.5))),
-         ((1.0, 1.1), ((0.5, 0.5), (0.5, 0.5)))]
+# ---------- 4: Kukla-Rewind ----------
+# Schnittpunkte aus der Vorlage (Szenenwechsel), Richtungswechsel bei 15,68 s, Ende 28,87 s (danach Outro)
+SCHNITTE = [0, 0.6, 1.2, 1.56, 2.12, 2.68, 3.2, 3.8, 4.28, 4.88, 5.4, 5.96, 6.48, 7.04, 7.8, 8.2, 8.76, 9.28, 9.76,
+            10.32, 10.88, 11.4, 12.32, 12.76, 13.2, 13.6, 14.0, 14.4, 14.8, 15.12, 15.68, 16.16, 16.76, 17.2,
+            17.48, 17.76, 18.6, 18.88, 19.2, 19.48, 19.8, 20.32, 20.8, 21.4, 21.96, 22.44, 23.52, 24.24, 24.68,
+            25.08, 25.72, 26.28, 26.88, 27.44, 27.96, 28.52, 28.87]
+WECHSEL = 15.68
+# Rückwärts-Teil: Rennen von hinten nach vorne (Ziel → Start), jeder Clip rückwärts
+RUECK = [("10 10 07", 1.0), ("10 09 26", 3.0), ("10 09 26", 1.0), ("10 05 02", 6.0), ("10 05 02", 3.5),
+         ("10 05 02", 1.0), ("09 57 52", 3.0), ("09 56 02", 8.0), ("09 56 02", 3.0), ("09 50 28", 4.0),
+         ("09 47 53", 19.0), ("09 47 53", 17.0), ("09 47 53", 2.0), ("09 41 40", 2.0), ("09 41 31", 1.0),
+         ("09 39 30", 4.0), ("09 32 11", 11.5), ("09 32 11", 6.0), ("09 32 11", 1.0), ("09 20 45", 3.0),
+         ("09 20 45", 1.0), ("09 20 17", 0.5), ("09 18 39", 3.0), ("09 15 00", 5.0), ("09 12 44", 9.6),
+         ("09 12 44", 5.0), ("09 03 38", 8.0), ("09 03 38", 1.0), ("09 01 28", 2.5), ("09 01 28", 0.2)]
+# Vorwärts-Teil: Start → Ziel
+VOR = [("09 01 28", 0.5), ("09 03 38", 3.0), ("09 03 38", 10.0), ("09 12 44", 2.0), ("09 12 44", 7.5),
+       ("09 15 00", 10.0), ("09 18 39", 2.4), ("09 20 45", 2.0), ("09 20 45", 4.5), ("09 20 17", 3.0),
+       ("09 32 11", 3.0), ("09 32 11", 10.9), ("09 39 30", 0.5), ("09 41 31", 4.0), ("09 41 40", 4.0),
+       ("09 47 53", 5.0), ("09 47 53", 17.2), ("09 50 28", 2.0), ("09 50 28", 8.0), ("09 56 02", 5.0), ("09 57 52", 1.0),
+       ("10 05 02", 2.0), ("10 05 02", 5.0), ("10 05 02", 7.5), ("10 09 26", 2.6), ("10 10 07", 0.6)]
+KAMERA = [((1.15, 1.25), ((0.5, 0.5), (0.5, 0.52))), ((1.25, 1.15), ((0.5, 0.55), (0.52, 0.5))),
+          ((1.05, 1.15), ((0.5, 0.5), (0.5, 0.5)))]
 
 
-def tipps(tmp):
-    teile, texte, t, n = [], [], 0.0, 40
-    for k, (zeilen, clips) in enumerate(TIPPS):
-        t_start = t
-        for j, (uhr, a) in enumerate(clips):
-            z, m = ZOOMS[(j + k) % len(ZOOMS)]
-            teile.append(seg(tmp, n, uhr, a, TAKT, z, m)); n += 1; t += TAKT
-        bild = _leer()
-        bild = Image.alpha_composite(bild, block(zeilen[:1], INTER_SB, 44, 640, farbe=(248, 184, 0, 255)))
-        bild = Image.alpha_composite(bild, block(zeilen[1:], INTER_SB, 58, 740, abstand=1.2))
-        texte.append((bild, round(t_start, 3), round(t, 3)))
-    # Schluss: Zieleinlauf langsam, letzte Zeile
-    teile.append(seg(tmp, n, "10 10 07", 0.6, 3.0, (1.35, 1.5), ((0.42, 0.52), (0.36, 0.7)), 0.33))
-    texte.append((block(["Speicher dir das", "fürs nächste Rennen"], INTER_SB, 58, 700, abstand=1.2),
-                  round(t, 3), round(t + 3.0, 3)))
-    fertig(tmp, "4_hyrox_tipps", teile, texte)
+def kukla(tmp):
+    dauern = [round(b - a, 3) for a, b in zip(SCHNITTE, SCHNITTE[1:])]
+    k = SCHNITTE.index(WECHSEL)
+    assert len(RUECK) == k and len(VOR) == len(dauern) - k, (k, len(dauern) - k)
+    teile = []
+    for j, ((uhr, a), d) in enumerate(zip(RUECK, dauern[:k])):
+        z, m = KAMERA[j % 3]
+        teile.append(seg_rueck(tmp, 40 + j, uhr, a, d, z, m))
+    for j, ((uhr, a), d) in enumerate(zip(VOR, dauern[k:])):
+        z, m = KAMERA[j % 3]
+        teile.append(seg(tmp, 80 + j, uhr, a, d, z, m))
+    fertig(tmp, "4_kukla_rewind", teile, [], ton="kukla.mov")
 
 
-REELS = {"1": goat, "2": rest_day, "3": wall_balls, "4": tipps}
+REELS = {"1": goat, "2": rest_day, "3": wall_balls, "4": kukla}
 
 if __name__ == "__main__":
     os.makedirs(ZIEL, exist_ok=True)
