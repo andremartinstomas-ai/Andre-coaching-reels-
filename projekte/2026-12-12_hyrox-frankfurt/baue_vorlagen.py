@@ -150,7 +150,8 @@ def fertig(tmp, name, teile, texte, ton=None, look=None):
                     ziel.replace(".mp4", ".cover.jpg")], check=True)
     if ton:
         subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", ziel, "-i", os.path.join(VORLAGE, ton),
-                        "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-t",
+                        "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", f"afade=t=out:st={total - 0.15:.3f}:d=0.15",
+                        "-c:a", "aac", "-b:a", "160k", "-t",
                         f"{total:.3f}", "-movflags", "+faststart", ziel.replace(".mp4", "_mit_originalton.mp4")],
                        check=True)
     print(f"-> {name} ({total:.1f}s)")
@@ -267,11 +268,11 @@ def tipps(tmp):
 # Ton = Ton der Vorlage (übersteuertes „Patrick“), auf Andrés Wunsch mit drin.
 PATRICK_VERSATZ = 2.4
 PATRICK_CROP = "crop=906:1610:60:262"          # Videobereich ohne Statusleiste, Icons rechts und Text unten
-POV_LAENGE = 10.2                                # danach ist der Vorlagen-Ton still
+POV_LAENGE = 8.55                                # ab 8,75 s kommt im Vorlagen-Ton ein Outro-Sound, der soll weg
 
 
 def pov_doubles(tmp):
-    a1 = seg(tmp, 60, "10 05 02", 1.0, 3.4, (1.0, 1.06), ((0.5, 0.5), (0.5, 0.5)))[0]
+    a1 = seg(tmp, 60, "09 20 45", 1.0, 3.4, (1.15, 1.25), ((0.52, 0.62), (0.60, 0.66)))[0]   # Sled Pull
     blende1 = os.path.join(tmp, "pov_a.mp4")
     subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", a1, "-vf",
                     "fade=out:st=3.0:d=0.4:color=white", "-an", *ENC, blende1], check=True)
