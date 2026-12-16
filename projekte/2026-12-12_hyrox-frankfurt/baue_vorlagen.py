@@ -4,6 +4,7 @@ nur die Clips der Influencer werden durch Andrés Material ersetzt.
 1 goat        – Original: Kind „It's a f*cking goat“ (0–5,8 s) → André beim Laufen statt des Läufers
 2 rest_day    – „Ausdauertraining hat mir gezeigt, dass ins Gym gehen eigentlich wie ein Rest Day ist.“
 3 wall_balls  – André bei den Wall Balls + Text → Original: „There's a man in the back of this place“
+5 tipps       – Schnelle Montage mit 5 Hyrox-Tipps (eigenes Format, keine Vorlage)
 4 kukla       – Schnelle Hyrox-Montage im Kukla-Schnitt: bis 15,68 s rückwärts (Ziel → Start), dann vorwärts
 Länge und Schnittpunkte wie die Vorlagen, damit der Original-Sound in Instagram synchron läuft.
 Fremde Instagram-Handles (Repost-Seiten) werden aus den übernommenen Clips retuschiert.
@@ -218,7 +219,48 @@ def kukla(tmp):
     fertig(tmp, "4_kukla_rewind", teile, [], ton="kukla.mov", look=EPISCH)
 
 
-REELS = {"1": goat, "2": rest_day, "3": wall_balls, "4": kukla}
+# ---------- 5: Tipps-Montage (schnelle Schnitte, darüber Andrés Hyrox-Tipps) ----------
+TIPPS = [  # (Tipp, Clips [(uhr, start)])
+    (["Tipp 1:", "Erster Kilometer:", "nicht schneller als dein Plan.", "Auch wenn Adrenalin", "und Motivation pushen."],
+     [("09 01 28", 0.3), ("09 18 39", 2.4), ("09 01 28", 2.4), ("09 20 17", 0.2), ("09 18 39", 4.0),
+      ("09 50 28", 3.8), ("09 47 53", 1.0), ("09 01 28", 1.2), ("09 01 28", 3.5)]),
+    (["Tipp 2:", "Trainier die Stationen müde,", "nicht frisch"],
+     [("09 03 38", 0.5), ("09 12 44", 9.6), ("09 20 45", 1.0), ("09 32 11", 10.9), ("09 39 30", 0.0),
+      ("09 03 38", 6.0), ("09 12 44", 5.0), ("09 41 31", 1.0), ("09 32 11", 12.5)]),
+    (["Tipp 3:", "Teil die 100 Wall Balls vorher", "in feste Sätze ein"],
+     [("10 05 02", 1.0), ("10 05 02", 2.2), ("10 05 02", 3.4), ("10 05 02", 4.6), ("10 05 02", 5.8),
+      ("10 05 02", 7.0), ("10 05 02", 0.3), ("10 05 02", 3.9), ("10 05 02", 8.0)]),
+    (["Tipp 4:", "In der Roxzone nicht gehen.", "Die Zeit läuft mit."],
+     [("09 50 28", 0.5), ("09 47 53", 17.2), ("09 20 17", 4.5), ("09 50 28", 8.0), ("09 47 53", 20.0),
+      ("09 18 39", 1.0), ("09 50 28", 11.0), ("09 47 53", 5.0), ("09 20 17", 5.8)]),
+    (["Tipp 5:", "Sled: tief bleiben,", "kurze, schnelle Schritte"],
+     [("09 12 44", 2.0), ("09 20 45", 2.5), ("09 12 44", 7.0), ("09 20 45", 4.0), ("09 12 44", 10.6),
+      ("09 15 00", 3.0), ("09 12 44", 4.5), ("09 15 00", 9.0), ("09 20 45", 5.2)]),
+]
+TAKT = 0.56          # Schnitt-Takt der Vorlage (~0,5–0,6 s)
+ZOOMS = [((1.15, 1.25), ((0.5, 0.5), (0.5, 0.52))), ((1.25, 1.15), ((0.5, 0.55), (0.52, 0.5))),
+         ((1.0, 1.1), ((0.5, 0.5), (0.5, 0.5)))]
+
+
+def tipps(tmp):
+    teile, texte, t, n = [], [], 0.0, 40
+    for k, (zeilen, clips) in enumerate(TIPPS):
+        t_start = t
+        for j, (uhr, a) in enumerate(clips):
+            z, m = ZOOMS[(j + k) % len(ZOOMS)]
+            teile.append(seg(tmp, n, uhr, a, TAKT, z, m)); n += 1; t += TAKT
+        bild = _leer()
+        bild = Image.alpha_composite(bild, block(zeilen[:1], INTER_SB, 44, 640, farbe=(248, 184, 0, 255)))
+        bild = Image.alpha_composite(bild, block(zeilen[1:], INTER_SB, 58, 740, abstand=1.2))
+        texte.append((bild, round(t_start, 3), round(t, 3)))
+    # Schluss: Zieleinlauf langsam, letzte Zeile
+    teile.append(seg(tmp, n, "10 10 07", 0.6, 3.0, (1.35, 1.5), ((0.42, 0.52), (0.36, 0.7)), 0.33))
+    texte.append((block(["Speicher dir das", "fürs nächste Rennen"], INTER_SB, 58, 700, abstand=1.2),
+                  round(t, 3), round(t + 3.0, 3)))
+    fertig(tmp, "5_hyrox_tipps", teile, texte)
+
+
+REELS = {"1": goat, "2": rest_day, "3": wall_balls, "4": kukla, "5": tipps}
 
 if __name__ == "__main__":
     os.makedirs(ZIEL, exist_ok=True)
