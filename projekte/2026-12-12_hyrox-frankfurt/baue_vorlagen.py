@@ -5,6 +5,7 @@ nur die Clips der Influencer werden durch Andrés Material ersetzt.
 2 rest_day    – „Ausdauertraining hat mir gezeigt, dass ins Gym gehen eigentlich wie ein Rest Day ist.“
 3 wall_balls  – André bei den Wall Balls + Text → Original: „There's a man in the back of this place“
 5 tipps       – Schnelle Montage mit 5 Hyrox-Tipps (eigenes Format, keine Vorlage)
+6 pov_doubles – „POV: Ich versuche, meinen Kollegen zu überreden …“ → Original-Hase Patrick, Ton der Vorlage
 4 kukla       – Schnelle Hyrox-Montage im Kukla-Schnitt: bis 15,68 s rückwärts (Ziel → Start), dann vorwärts
 Länge und Schnittpunkte wie die Vorlagen, damit der Original-Sound in Instagram synchron läuft.
 Fremde Instagram-Handles (Repost-Seiten) werden aus den übernommenen Clips retuschiert.
@@ -260,7 +261,36 @@ def tipps(tmp):
     fertig(tmp, "5_hyrox_tipps", teile, texte)
 
 
-REELS = {"1": goat, "2": rest_day, "3": wall_balls, "4": kukla, "5": tipps}
+# ---------- 6: POV Doubles (Vorlage „Trying to convince bro“ mit Hase Patrick) ----------
+# Vorlage: 0–3,0 s Gym-Clip, 3,0–3,75 s Weißblende, danach Patrick. Patrick kommt sauber aus Andrés
+# Bildschirmaufnahme (Ausschnitt ohne Instagram-Buttons), synchron zum Vorlagen-Ton: Vorlage t ↔ Aufnahme t + 2,4 s.
+# Ton = Ton der Vorlage (übersteuertes „Patrick“), auf Andrés Wunsch mit drin.
+PATRICK_VERSATZ = 2.4
+PATRICK_CROP = "crop=906:1610:60:262"          # Videobereich ohne Statusleiste, Icons rechts und Text unten
+POV_LAENGE = 10.2                                # danach ist der Vorlagen-Ton still
+
+
+def pov_doubles(tmp):
+    a1 = seg(tmp, 60, "10 05 02", 1.0, 3.4, (1.0, 1.06), ((0.5, 0.5), (0.5, 0.5)))[0]
+    blende1 = os.path.join(tmp, "pov_a.mp4")
+    subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", a1, "-vf",
+                    "fade=out:st=3.0:d=0.4:color=white", "-an", *ENC, blende1], check=True)
+    d2 = round(POV_LAENGE - 3.4, 3)
+    hase = os.path.join(tmp, "pov_b.mp4")
+    subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-ss", str(3.4 + PATRICK_VERSATZ),
+                    "-t", str(d2 + 0.1), "-i", os.path.join(VORLAGE, "patrick_screenrec.mp4"), "-vf",
+                    f"{PATRICK_CROP},scale={W}:{H}:flags=lanczos,unsharp=5:5:0.4,fps={FPS},setsar=1,"
+                    f"trim=duration={d2},setpts=PTS-STARTPTS,fade=in:st=0:d=0.6:color=white",
+                    "-an", *ENC, hase], check=True)
+    txt = block(["POV: Ich versuche, meinen Kollegen", "zu überreden, mit mir", "Hyrox Doubles zu machen"],
+                INTER_M, 46, 400, abstand=1.2)
+    fertig(tmp, "6_pov_doubles", [(blende1, 3.4), (hase, d2)], [(txt, 0.0, POV_LAENGE)],
+           ton="patrick_vorlage.mp4")
+    ziel = os.path.join(ZIEL, "6_pov_doubles.mp4")
+    os.replace(ziel.replace(".mp4", "_mit_originalton.mp4"), ziel)   # hier soll der Ton drin sein
+
+
+REELS = {"1": goat, "2": rest_day, "3": wall_balls, "4": kukla, "5": tipps, "6": pov_doubles}
 
 if __name__ == "__main__":
     os.makedirs(ZIEL, exist_ok=True)
