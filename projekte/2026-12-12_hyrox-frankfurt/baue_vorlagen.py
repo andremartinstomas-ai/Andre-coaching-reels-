@@ -296,10 +296,12 @@ def pov_doubles(tmp):
 # Vorlage: 0–2,65 s Influencerin („He could only have gotten that idea from …“) → ersetzt durch André am Boden,
 # 2,65 s Reportage-Clip („Benjamin Netanyahu“) übernommen. Eingebrannter Vorlagen-Text wird weggeschnitten
 # (Bildausschnitt nur oberhalb), Handle retuschiert. Ton der Vorlage drin, Ende vor dem Outro.
-REP_SCHNITT, REP_ENDE = 2.65, 6.2
+REP_SCHNITT, REP_ENDE = 2.65, 6.75
+INTRO = 2.5          # davor: André beim Burpee Broad Jump mit Hallen-Ton, damit das Reel länger ist und man den Text lesen kann
 
 
 def entspannt(tmp):
+    a0 = seg(tmp, 69, "09 32 11", 10.9, INTRO, (1.35, 1.45), ((0.32, 0.56), (0.50, 0.58)))
     a1 = seg(tmp, 70, "09 32 11", 0.6, REP_SCHNITT, (1.35, 1.45), ((0.52, 0.58), (0.50, 0.60)))
     d2 = round(REP_ENDE - REP_SCHNITT, 3)
     rep = os.path.join(tmp, "rep.mp4")
@@ -310,9 +312,19 @@ def entspannt(tmp):
                     f"trim=duration={d2},setpts=PTS-STARTPTS", "-an", *ENC, rep], check=True)
     txt = block(["Wenn Bro sagt, wir machen heute", "eine ganz entspannte", "Hyrox-Simulation"],
                 INTER_SB, 52, 570, abstand=1.2)
-    fertig(tmp, "7_entspannte_simulation", [a1, (rep, d2)], [(txt, 0.0, REP_ENDE)], ton="reportage.mp4")
+    total = INTRO + REP_ENDE
+    fertig(tmp, "7_entspannte_simulation", [a0, a1, (rep, d2)], [(txt, 0.0, total)])
+    # Ton: Hallen-Ton vom Intro-Clip, dann der Vorlagen-Ton ab 0 s (synchron zu Schnitt und Reportage)
     ziel = os.path.join(ZIEL, "7_entspannte_simulation.mp4")
-    os.replace(ziel.replace(".mp4", "_mit_originalton.mp4"), ziel)
+    stumm = os.path.join(tmp, "7_stumm.mp4"); os.replace(ziel, stumm)
+    fc = (f"[1:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.6,afade=t=out:st={INTRO - 0.25}:d=0.25[h];"
+          f"[2:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{REP_ENDE},"
+          f"afade=t=out:st={REP_ENDE - 0.2}:d=0.2[v];[h][v]concat=n=2:v=0:a=1[a]")
+    subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", stumm,
+                    "-ss", "10.9", "-t", str(INTRO), "-i", bb.clip("09 32 11"),
+                    "-i", os.path.join(VORLAGE, "reportage.mp4"), "-filter_complex", fc,
+                    "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
+                    "-t", f"{total:.3f}", "-movflags", "+faststart", ziel], check=True)
 
 
 REELS = {"1": goat, "2": rest_day, "3": wall_balls, "4": kukla, "5": tipps, "6": pov_doubles, "7": entspannt}
