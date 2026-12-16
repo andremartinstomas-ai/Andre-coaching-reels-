@@ -6,6 +6,7 @@ nur die Clips der Influencer werden durch Andrés Material ersetzt.
 3 wall_balls  – André bei den Wall Balls + Text → Original: „There's a man in the back of this place“
 5 tipps       – Schnelle Montage mit 5 Hyrox-Tipps (eigenes Format, keine Vorlage)
 6 pov_doubles – „POV: Ich versuche, meinen Kollegen zu überreden …“ → Original-Hase Patrick, Ton der Vorlage
+7 entspannt   – „Wenn Bro sagt, wir machen heute eine ganz entspannte Hyrox-Simulation“ → Reportage-Clip
 4 kukla       – Schnelle Hyrox-Montage im Kukla-Schnitt: bis 15,68 s rückwärts (Ziel → Start), dann vorwärts
 Länge und Schnittpunkte wie die Vorlagen, damit der Original-Sound in Instagram synchron läuft.
 Fremde Instagram-Handles (Repost-Seiten) werden aus den übernommenen Clips retuschiert.
@@ -291,7 +292,30 @@ def pov_doubles(tmp):
     os.replace(ziel.replace(".mp4", "_mit_originalton.mp4"), ziel)   # hier soll der Ton drin sein
 
 
-REELS = {"1": goat, "2": rest_day, "3": wall_balls, "4": kukla, "5": tipps, "6": pov_doubles}
+# ---------- 7: Entspannte Simulation (Vorlage „me when bro says … – Benjamin Netanyahu“) ----------
+# Vorlage: 0–2,65 s Influencerin („He could only have gotten that idea from …“) → ersetzt durch André am Boden,
+# 2,65 s Reportage-Clip („Benjamin Netanyahu“) übernommen. Eingebrannter Vorlagen-Text wird weggeschnitten
+# (Bildausschnitt nur oberhalb), Handle retuschiert. Ton der Vorlage drin, Ende vor dem Outro.
+REP_SCHNITT, REP_ENDE = 2.65, 6.2
+
+
+def entspannt(tmp):
+    a1 = seg(tmp, 70, "09 32 11", 0.6, REP_SCHNITT, (1.35, 1.45), ((0.52, 0.58), (0.50, 0.60)))
+    d2 = round(REP_ENDE - REP_SCHNITT, 3)
+    rep = os.path.join(tmp, "rep.mp4")
+    subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-ss", str(REP_SCHNITT), "-t", str(d2 + 0.1),
+                    "-i", os.path.join(VORLAGE, "reportage.mp4"), "-vf",
+                    "delogo=x=480:y=322:w=195:h=95,crop=720:347:0:343,"
+                    f"scale={W}:-2:flags=lanczos,unsharp=5:5:0.4,pad={W}:{H}:0:(oh-ih)/2:black,fps={FPS},setsar=1,"
+                    f"trim=duration={d2},setpts=PTS-STARTPTS", "-an", *ENC, rep], check=True)
+    txt = block(["Wenn Bro sagt, wir machen heute", "eine ganz entspannte", "Hyrox-Simulation"],
+                INTER_SB, 52, 570, abstand=1.2)
+    fertig(tmp, "7_entspannte_simulation", [a1, (rep, d2)], [(txt, 0.0, REP_ENDE)], ton="reportage.mp4")
+    ziel = os.path.join(ZIEL, "7_entspannte_simulation.mp4")
+    os.replace(ziel.replace(".mp4", "_mit_originalton.mp4"), ziel)
+
+
+REELS = {"1": goat, "2": rest_day, "3": wall_balls, "4": kukla, "5": tipps, "6": pov_doubles, "7": entspannt}
 
 if __name__ == "__main__":
     os.makedirs(ZIEL, exist_ok=True)
