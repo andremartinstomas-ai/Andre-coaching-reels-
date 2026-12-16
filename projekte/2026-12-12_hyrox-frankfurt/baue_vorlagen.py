@@ -251,7 +251,7 @@ def tipps(tmp):
             teile.append(seg(tmp, n, uhr, a, TAKT, z, m)); n += 1; t += TAKT
         bild = _leer()
         bild = Image.alpha_composite(bild, block(zeilen[:1], INTER_SB, 44, 640, farbe=(248, 184, 0, 255)))
-        bild = Image.alpha_composite(bild, block(zeilen[1:], INTER_SB, 58, 740, abstand=1.2))
+        bild = Image.alpha_composite(bild, block(zeilen[1:], INTER_SB, 58, 690 + len(zeilen[1:]) * 58 * 1.2 / 2, abstand=1.2))
         texte.append((bild, round(t_start, 3), round(t, 3)))
     # Schluss: Zieleinlauf langsam, letzte Zeile
     teile.append(seg(tmp, n, "10 10 07", 0.6, 3.0, (1.35, 1.5), ((0.42, 0.52), (0.36, 0.7)), 0.33))
