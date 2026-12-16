@@ -272,7 +272,7 @@ POV_LAENGE = 8.55                                # ab 8,75 s kommt im Vorlagen-T
 
 
 def pov_doubles(tmp):
-    a1 = seg(tmp, 60, "09 20 45", 1.0, 3.4, (1.15, 1.25), ((0.52, 0.62), (0.60, 0.66)))[0]   # Sled Pull
+    a1 = seg(tmp, 60, "09 12 44", 8.0, 3.4, (1.25, 1.4), ((0.48, 0.58), (0.47, 0.62)))[0]   # Sled Push
     blende1 = os.path.join(tmp, "pov_a.mp4")
     subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", a1, "-vf",
                     "fade=out:st=3.0:d=0.4:color=white", "-an", *ENC, blende1], check=True)
@@ -283,7 +283,7 @@ def pov_doubles(tmp):
                     f"{PATRICK_CROP},scale={W}:{H}:flags=lanczos,unsharp=5:5:0.4,fps={FPS},setsar=1,"
                     f"trim=duration={d2},setpts=PTS-STARTPTS,fade=in:st=0:d=0.6:color=white",
                     "-an", *ENC, hase], check=True)
-    txt = block(["POV: Ich versuche, meinen Kollegen", "zu überreden, mit mir", "Hyrox Doubles zu machen"],
+    txt = block(["POV: Ich versuche, meinen Kollegen", "zu überreden, mit mir einen", "Hyrox Doubles zu machen"],
                 INTER_M, 46, 400, abstand=1.2)
     fertig(tmp, "6_pov_doubles", [(blende1, 3.4), (hase, d2)], [(txt, 0.0, POV_LAENGE)],
            ton="patrick_vorlage.mp4")
