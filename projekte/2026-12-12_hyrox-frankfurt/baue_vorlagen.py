@@ -11,7 +11,7 @@ nur die Clips der Influencer werden durch Andrés Material ersetzt.
 Länge und Schnittpunkte wie die Vorlagen, damit der Original-Sound in Instagram synchron läuft.
 Fremde Instagram-Handles (Repost-Seiten) werden aus den übernommenen Clips retuschiert.
 Ausgabe stumm + „_mit_originalton“ nur zum Prüfen der Synchronität.
-Aufruf: python3 baue_vorlagen.py [--vorschau] [nur=1,3]"""
+Aufruf: python3 baue_vorlagen.py [--vorschau] [nur=1,3] [en]   (en = englische Texte, Dateien *_en)"""
 import os, subprocess, sys, tempfile
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 import baue_breakdown as bb
@@ -23,6 +23,15 @@ INTER_M = os.path.join(FONTS, "Inter-Medium.otf")
 INTER_SB = os.path.join(FONTS, "Inter-SemiBold.otf")
 SERIF = "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf"
 ZIEL = os.path.join(HIER, "reels", "vorlagen")
+EN = "en" in sys.argv[1:]          # englische Version: Texte übersetzt, Dateien mit Endung _en
+
+
+def T(de, en):
+    return en if EN else de
+
+
+def NAME(n):
+    return n + "_en" if EN else n
 ENC = ["-c:v", "libx264", "-preset", "veryfast" if bb.VORSCHAU else "slow", "-crf", "22" if bb.VORSCHAU else "17",
        "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709"]
 
@@ -171,9 +180,10 @@ def rest_day(tmp):
     teile = [seg(tmp, 20, "09 18 39", 0.0, 4.0, (1.0, 1.08), ((0.5, 0.5), (0.5, 0.52)), 0.6),  # leicht verlangsamt
              seg(tmp, 21, "09 18 39", 2.4, 2.27, (1.25, 1.15), ((0.74, 0.50), (0.70, 0.55))),
              seg(tmp, 22, "09 01 28", 2.2, 1.6, (1.1, 1.15), ((0.55, 0.55), (0.6, 0.55)))]
-    txt = block(["Ausdauertraining hat", "mir gezeigt, dass ins", "Gym gehen eigentlich", "wie ein Rest Day ist."],
+    txt = block(T(["Ausdauertraining hat", "mir gezeigt, dass ins", "Gym gehen eigentlich", "wie ein Rest Day ist."],
+                  ["Endurance training", "showed me that going", "to the gym is basically", "a rest day."]),
                 SERIF, 50, 960, abstand=1.12)
-    fertig(tmp, "2_rest_day", teile, [(txt, 0.0, 7.87)], ton="rest_day.mov")
+    fertig(tmp, NAME("2_rest_day"), teile, [(txt, 0.0, 7.87)], ton="rest_day.mov")
 
 
 # ---------- 3: Wall Balls ----------
@@ -224,19 +234,22 @@ def kukla(tmp):
 
 # ---------- 5: Tipps-Montage (schnelle Schnitte, darüber Andrés Hyrox-Tipps) ----------
 TIPPS = [  # (Tipp, Clips [(uhr, start)])
-    (["Tipp 1:", "Erster Kilometer:", "nicht schneller als dein Plan.", "Auch wenn Adrenalin", "und Motivation pushen."],
+    (T(["Tipp 1:", "Erster Kilometer:", "nicht schneller als dein Plan.", "Auch wenn Adrenalin", "und Motivation pushen."],
+       ["Tip 1:", "First kilometer:", "no faster than your plan.", "Even when adrenaline", "and motivation push you."]),
      [("09 01 28", 0.3), ("09 18 39", 2.4), ("09 01 28", 2.4), ("09 20 17", 0.2), ("09 18 39", 4.0),
       ("09 50 28", 3.8), ("09 47 53", 1.0), ("09 01 28", 1.2), ("09 01 28", 3.5)]),
-    (["Tipp 2:", "Trainier die Stationen müde,", "nicht frisch"],
+    (T(["Tipp 2:", "Trainier die Stationen müde,", "nicht frisch"], ["Tip 2:", "Train the stations tired,", "not fresh"]),
      [("09 03 38", 0.5), ("09 12 44", 9.6), ("09 20 45", 1.0), ("09 32 11", 10.9), ("09 39 30", 0.0),
       ("09 03 38", 6.0), ("09 12 44", 5.0), ("09 41 31", 1.0), ("09 32 11", 12.5)]),
-    (["Tipp 3:", "Teil die 100 Wall Balls vorher", "in feste Sätze ein"],
+    (T(["Tipp 3:", "Teil die 100 Wall Balls vorher", "in feste Sätze ein"],
+       ["Tip 3:", "Split the 100 wall balls", "into fixed sets beforehand"]),
      [("10 05 02", 1.0), ("10 05 02", 2.2), ("10 05 02", 3.4), ("10 05 02", 4.6), ("10 05 02", 5.8),
       ("10 05 02", 7.0), ("10 05 02", 0.3), ("10 05 02", 3.9), ("10 05 02", 8.0)]),
-    (["Tipp 4:", "In der Roxzone nicht gehen.", "Die Zeit läuft mit."],
+    (T(["Tipp 4:", "In der Roxzone nicht gehen.", "Die Zeit läuft mit."],
+       ["Tip 4:", "Don't walk in the Roxzone.", "The clock keeps running."]),
      [("09 50 28", 0.5), ("09 47 53", 17.2), ("09 20 17", 4.5), ("09 50 28", 8.0), ("09 47 53", 20.0),
       ("09 18 39", 1.0), ("09 50 28", 11.0), ("09 47 53", 5.0), ("09 20 17", 5.8)]),
-    (["Tipp 5:", "Sled: tief bleiben,", "kurze, schnelle Schritte"],
+    (T(["Tipp 5:", "Sled: tief bleiben,", "kurze, schnelle Schritte"], ["Tip 5:", "Sled: stay low,", "short, quick steps"]),
      [("09 12 44", 2.0), ("09 20 45", 2.5), ("09 12 44", 7.0), ("09 20 45", 4.0), ("09 12 44", 10.6),
       ("09 15 00", 3.0), ("09 12 44", 4.5), ("09 15 00", 9.0), ("09 20 45", 5.2)]),
 ]
@@ -258,9 +271,9 @@ def tipps(tmp):
         texte.append((bild, round(t_start, 3), round(t, 3)))
     # Schluss: Zieleinlauf langsam, letzte Zeile
     teile.append(seg(tmp, n, "10 10 07", 0.6, 3.0, (1.35, 1.5), ((0.42, 0.52), (0.36, 0.7)), 0.33))
-    texte.append((block(["Speicher dir das", "fürs nächste Rennen"], INTER_SB, 58, 700, abstand=1.2),
+    texte.append((block(T(["Speicher dir das", "fürs nächste Rennen"], ["Save this for", "your next race"]), INTER_SB, 58, 700, abstand=1.2),
                   round(t, 3), round(t + 3.0, 3)))
-    fertig(tmp, "5_hyrox_tipps", teile, texte)
+    fertig(tmp, NAME("5_hyrox_tipps"), teile, texte)
 
 
 # ---------- 6: POV Doubles (Vorlage „Trying to convince bro“ mit Hase Patrick) ----------
@@ -284,11 +297,12 @@ def pov_doubles(tmp):
                     f"{PATRICK_CROP},scale={W}:{H}:flags=lanczos,unsharp=5:5:0.4,fps={FPS},setsar=1,"
                     f"trim=duration={d2},setpts=PTS-STARTPTS,fade=in:st=0:d=0.6:color=white",
                     "-an", *ENC, hase], check=True)
-    txt = block(["POV: Ich versuche, meinen Kollegen", "zu überreden, mit mir einen", "Hyrox Doubles zu machen"],
+    txt = block(T(["POV: Ich versuche, meinen Kollegen", "zu überreden, mit mir einen", "Hyrox Doubles zu machen"],
+                  ["POV: Trying to convince", "my mate to do a", "Hyrox Doubles with me"]),
                 INTER_M, 46, 400, abstand=1.2)
-    fertig(tmp, "6_pov_doubles", [(blende1, 3.4), (hase, d2)], [(txt, 0.0, POV_LAENGE)],
+    fertig(tmp, NAME("6_pov_doubles"), [(blende1, 3.4), (hase, d2)], [(txt, 0.0, POV_LAENGE)],
            ton="patrick_vorlage.mp4")
-    ziel = os.path.join(ZIEL, "6_pov_doubles.mp4")
+    ziel = os.path.join(ZIEL, NAME("6_pov_doubles") + ".mp4")
     os.replace(ziel.replace(".mp4", "_mit_originalton.mp4"), ziel)   # hier soll der Ton drin sein
 
 
@@ -310,13 +324,14 @@ def entspannt(tmp):
                     "delogo=x=480:y=322:w=195:h=95,crop=720:347:0:343,"
                     f"scale={W}:-2:flags=lanczos,unsharp=5:5:0.4,pad={W}:{H}:0:(oh-ih)/2:black,fps={FPS},setsar=1,"
                     f"trim=duration={d2},setpts=PTS-STARTPTS", "-an", *ENC, rep], check=True)
-    txt = block(["Wenn Bro sagt, wir machen heute", "eine ganz entspannte", "Hyrox-Simulation"],
+    txt = block(T(["Wenn Bro sagt, wir machen heute", "eine ganz entspannte", "Hyrox-Simulation"],
+                  ["When bro says we're doing", "a super chill Hyrox", "simulation today"]),
                 INTER_SB, 52, 570, abstand=1.2)
     total = INTRO + REP_ENDE
-    fertig(tmp, "7_entspannte_simulation", [a0, a1, (rep, d2)], [(txt, 0.0, total)])
+    fertig(tmp, NAME("7_entspannte_simulation"), [a0, a1, (rep, d2)], [(txt, 0.0, total)])
     # Ton: Hallen-Ton vom Intro-Clip, dann der Vorlagen-Ton ab 0 s (synchron zu Schnitt und Reportage)
-    ziel = os.path.join(ZIEL, "7_entspannte_simulation.mp4")
-    stumm = os.path.join(tmp, "7_stumm.mp4"); os.replace(ziel, stumm)
+    ziel = os.path.join(ZIEL, NAME("7_entspannte_simulation") + ".mp4")
+    stumm = os.path.join(tmp, NAME("7_stumm") + ".mp4"); os.replace(ziel, stumm)
     fc = (f"[1:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.6,afade=t=out:st={INTRO - 0.25}:d=0.25[h];"
           f"[2:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{REP_ENDE},"
           f"afade=t=out:st={REP_ENDE - 0.2}:d=0.2[v];[h][v]concat=n=2:v=0:a=1[a]")
