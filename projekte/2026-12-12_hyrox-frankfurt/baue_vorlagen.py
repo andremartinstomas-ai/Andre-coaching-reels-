@@ -412,7 +412,23 @@ def athleten(tmp):
 # ---------- 10: „Bad news for my injury“ (Vorlage @corentincornille) ----------
 # Vorlage ist ein einziger Clip des Influencers (0–8,2 s, danach IG-Outro) → komplett durch Andrés Lauf ersetzt:
 # Gesicht seitlich (IMG_4472, ohne Kamerablick) + Füße (IMG_4474). Text: gelbe Serifenschrift wie Vorlage.
-SERIF_B = "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf"
+PLAYFAIR = os.path.join(FONTS, "PlayfairDisplay-Bold-latin.ttf")   # OFL, kommt der IG-Serifenschrift der Vorlage am nächsten
+
+
+def schmal(zeilen, font, gr, y, zeilenabstand, stauchen=0.86, sperren=-2.0, farbe=(255, 255, 255, 255)):
+    """Zentrierter Textblock, horizontal gestaucht + enger gesetzt (wie die schmale IG-Serifenschrift)."""
+    f = ImageFont.truetype(font, gr)
+    breit = Image.new("RGBA", (W * 2, H), (0, 0, 0, 0)); d = ImageDraw.Draw(breit)
+    y0 = y - zeilenabstand * (len(zeilen) - 1) / 2
+    for k, z in enumerate(zeilen):
+        w = sum(f.getlength(c) + sperren for c in z) - sperren
+        x = W - w / 2
+        for c in z:
+            d.text((x, y0 + k * zeilenabstand), c, font=f, fill=farbe, anchor="lm")
+            x += f.getlength(c) + sperren
+    eng = breit.resize((int(W * 2 * stauchen), H), Image.LANCZOS)
+    img = _leer(); img.paste(eng, (W // 2 - eng.width // 2, 0), eng)
+    return _mit_schatten(img, blur=5, alpha=120)
 GELB_SERIF = (250, 196, 4, 255)
 VERLETZT_LAENGE = 8.2
 
@@ -431,8 +447,8 @@ def nicht_verletzt(tmp):
     a = handy(tmp, 100, "IMG_4472.mov", 1.6, 5.5)
     b = handy(tmp, 101, "IMG_4474.mov", 0.5, round(VERLETZT_LAENGE - 5.5, 2))
     zeilen = T(["Schlechte Nachricht für", "meine Verletzung: Ich hab", "beschlossen, ich bin", "nicht verletzt"],
-               ["Bad news for my", "injury I've decided", "I'm not injured"])
-    txt = block(zeilen, SERIF_B, 84, 1280, abstand=1.02, farbe=GELB_SERIF)
+               ["Bad news for my", "injury I’ve decided", "I’m not injured"])
+    txt = schmal(zeilen, PLAYFAIR, 93, 1280, 86, farbe=GELB_SERIF)
     fertig(tmp, NAME("10_nicht_verletzt"), [a, b], [(txt, 0.0, VERLETZT_LAENGE)], ton="nicht_verletzt.mp4")
 
 
