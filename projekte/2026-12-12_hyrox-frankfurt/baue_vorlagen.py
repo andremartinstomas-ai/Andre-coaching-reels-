@@ -448,7 +448,7 @@ def nicht_verletzt(tmp):
     b = handy(tmp, 101, "IMG_4474.mov", 0.5, round(VERLETZT_LAENGE - 5.5, 2))
     zeilen = T(["Schlechte Nachricht für", "meine Verletzung: Ich hab", "beschlossen, ich bin", "nicht verletzt"],
                ["Bad news for my", "injury I’ve decided", "I’m not injured"])
-    txt = schmal(zeilen, PLAYFAIR, 93, 1280, 86, farbe=GELB_SERIF)
+    txt = schmal(zeilen, PLAYFAIR, 93, H // 2, 86, farbe=GELB_SERIF)
     fertig(tmp, NAME("10_nicht_verletzt"), [a, b], [(txt, 0.0, VERLETZT_LAENGE)], ton="nicht_verletzt.mp4")
 
 
