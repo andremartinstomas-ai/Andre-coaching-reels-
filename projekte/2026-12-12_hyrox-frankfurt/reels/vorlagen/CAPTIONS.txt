@@ -57,7 +57,7 @@ Caption (EN): Some wishes are free. This one you have to earn.
 #hyrox #running #vo2max #fitness #physio
 
 9_world_of_athletes (7,1 s, deutsch) + 9_world_of_athletes_en (englisch) – Vorlage „in a world of athletes“
-Ablauf: du beim Laufen (erst Blick in die Kamera, dann nach vorn) mit Text -> Original-Grafiken „einer gegen die Masse“
+Ablauf: du beim Laufen (Blick nach vorn, nicht in die Kamera), alles schwarz-weiß, Schrift gelb -> Original-Grafiken „einer gegen die Masse“
 DE-Text: in einer Welt voller Athleten, die Verletzungen ignorieren, bis sie nicht mehr laufen können... / Ich so:
          („Me fr:“ der Vorlage verwischt, „Ich so:“ drüber)
 EN-Text: in a world of athletes who ignore an injury until they can't walk... / Me fr:
