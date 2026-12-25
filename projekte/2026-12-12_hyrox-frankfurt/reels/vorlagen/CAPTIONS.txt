@@ -55,3 +55,13 @@ Ton: Song der Vorlage in Instagram drunterlegen („Audio verwenden“). _mit_or
 Caption (DE): Manche Wünsche sind umsonst. Den hier musst du dir erlaufen.
 Caption (EN): Some wishes are free. This one you have to earn.
 #hyrox #running #vo2max #fitness #physio
+
+9_world_of_athletes (7,1 s, deutsch) + 9_world_of_athletes_en (englisch) – Vorlage „in a world of athletes“
+Ablauf: du beim Laufen (erst Blick in die Kamera, dann nach vorn) mit Text -> Original-Grafiken „einer gegen die Masse“
+DE-Text: in einer Welt voller Athleten, die Verletzungen ignorieren, bis sie nicht mehr laufen können... / Ich so:
+         („Me fr:“ der Vorlage verwischt, „Ich so:“ drüber)
+EN-Text: in a world of athletes who ignore an injury until they can't walk... / Me fr:
+Ton: Song der Vorlage in Instagram drunterlegen („Audio verwenden“). _mit_originalton nur zum Prüfen.
+Caption (DE): Ein Ziehen ist kein Weltuntergang, aber auch kein Grund, es wochenlang wegzuignorieren. Früh abklären lassen und clever anpassen, statt durchziehen, bis gar nichts mehr geht. Markier den, der seit Wochen „geht schon“ sagt.
+Caption (EN): A niggle isn't the end of the world, but it's no reason to ignore it for weeks either. Get it checked early and adjust smart instead of pushing through until nothing works. Tag the one who's been saying "it's fine" for weeks.
+#hyrox #running #sportsinjury #physio #laufen

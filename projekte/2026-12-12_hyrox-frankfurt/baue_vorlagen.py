@@ -374,7 +374,42 @@ def genie(tmp):
     fertig(tmp, NAME("8_genie_vo2max"), [(lauf, GENIE_SCHNITT), mou], texte, ton="genie.mp4")
 
 
-REELS = {"1": goat, "2": rest_day, "3": wall_balls, "4": kukla, "5": tipps, "6": pov_doubles, "7": entspannt, "8": genie}
+# ---------- 9: In a world of athletes (Vorlage @laurenvoros) ----------
+# Vorlage: 0–3,17 s Influencerin im Auto mit Text → ersetzt durch André beim Laufen (IMG_4472, Blick in die Kamera,
+# dann nach vorn), 3,17–7,13 s „Me fr:“ + Grafiken (einer gegen die Masse) übernommen, Handle retuschiert.
+ATHLETEN_SCHNITT, ATHLETEN_ENDE = 3.167, 7.133
+LOGO_ATHLETEN = [(528, 322, 142, 95, 0, 99)]
+GELB_HELL = (252, 237, 152, 255)
+INTER_B = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
+INTER_XBI = "/usr/share/fonts/opentype/inter/Inter-ExtraBoldItalic.otf"
+
+
+def athleten(tmp):
+    lauf = os.path.join(tmp, "athleten_lauf.mp4")
+    subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-ss", "0.3", "-t", str(ATHLETEN_SCHNITT + 0.1),
+                    "-i", os.path.join(HIER, "story_roh", "IMG_4472.mov"), "-vf",
+                    f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},fps={FPS},"
+                    f"{bb.GRADE},setsar=1,trim=duration={ATHLETEN_SCHNITT},setpts=PTS-STARTPTS", "-an", *ENC, lauf],
+                   check=True)
+    d2 = round(ATHLETEN_ENDE - ATHLETEN_SCHNITT, 3)
+    grafik = vorlage(tmp, 90, "athleten.mp4", ATHLETEN_SCHNITT, d2, LOGO_ATHLETEN)
+    zeilen = T(["in einer Welt", "voller Athleten,", "die Verletzungen", "ignorieren, bis", "sie nicht mehr",
+                "laufen können..."],
+               ["in a world", "of athletes", "who ignore", "an injury", "until they", "can't walk..."])
+    texte = [(block(zeilen, INTER_B, 92, 915, abstand=2.84, farbe=GELB_HELL), 0.0, ATHLETEN_SCHNITT)]
+    if not EN:  # „Me fr:“ der Vorlage verwischen, „Ich so:“ drüber
+        weg = os.path.join(tmp, "vl90_de.mp4")
+        subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", grafik[0], "-filter_complex",
+                        "[0]split[a][b];[b]crop=360:140:360:399,gblur=sigma=30,eq=brightness=-0.12,format=yuva444p,"
+                        "geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='255*min(1,min(min(X,W-X),min(Y,H-Y))/30)'[c];"
+                        "[a][c]overlay=360:399,format=yuv420p",
+                        "-an", *ENC, weg], check=True)
+        grafik = (weg, d2)
+        texte.append((block(["Ich so:"], INTER_XBI, 84, 468), ATHLETEN_SCHNITT, ATHLETEN_ENDE))
+    fertig(tmp, NAME("9_world_of_athletes"), [(lauf, ATHLETEN_SCHNITT), grafik], texte, ton="athleten.mp4")
+
+
+REELS = {"1": goat, "2": rest_day, "3": wall_balls, "4": kukla, "5": tipps, "6": pov_doubles, "7": entspannt, "8": genie, "9": athleten}
 
 if __name__ == "__main__":
     os.makedirs(ZIEL, exist_ok=True)
