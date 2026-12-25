@@ -45,3 +45,11 @@ Text: Wenn Bro sagt, wir machen heute eine ganz entspannte Hyrox-Simulation
 Ton: Original-Ton der Vorlage ist drin, endet vor dem Outro. Diese Datei direkt posten.
 Caption: „Ganz entspannt“ hat er gesagt. Markier deinen Trainingspartner.
 #hyrox #hyroxtraining #hyroxsimulation #fitness #physio
+
+8_genie_vo2max (9,8 s) – Vorlage „Genie: you have 3 wishes“ (Radfahrer + Mourinho)
+Ablauf: dein Lauf-POV (0–6 s) mit Text -> Original-Mourinho-Clips mit „Genie: You still have 3 wishes left“
+Text: Genie: you have 3 wishes / Me: I want to have a higher VO2 max than bro
+Ton: Song der Vorlage in Instagram drunterlegen („Audio verwenden“). _mit_originalton nur zum Prüfen.
+Caption (EN): Some wishes are free. This one you have to earn.
+Caption (DE): Manche Wünsche sind umsonst. Den hier musst du dir erlaufen.
+#hyrox #running #vo2max #fitness #physio

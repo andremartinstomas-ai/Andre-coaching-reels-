@@ -7,6 +7,7 @@ nur die Clips der Influencer werden durch Andrés Material ersetzt.
 5 tipps       – Schnelle Montage mit 5 Hyrox-Tipps (eigenes Format, keine Vorlage)
 6 pov_doubles – „POV: Ich versuche, meinen Kollegen zu überreden …“ → Original-Hase Patrick, Ton der Vorlage
 7 entspannt   – „Wenn Bro sagt, wir machen heute eine ganz entspannte Hyrox-Simulation“ → Reportage-Clip
+8 genie       – Lauf-POV + „Genie: you have 3 wishes …“ → Original-Mourinho-Clips
 4 kukla       – Schnelle Hyrox-Montage im Kukla-Schnitt: bis 15,68 s rückwärts (Ziel → Start), dann vorwärts
 Länge und Schnittpunkte wie die Vorlagen, damit der Original-Sound in Instagram synchron läuft.
 Fremde Instagram-Handles (Repost-Seiten) werden aus den übernommenen Clips retuschiert.
@@ -342,7 +343,27 @@ def entspannt(tmp):
                     "-t", f"{total:.3f}", "-movflags", "+faststart", ziel], check=True)
 
 
-REELS = {"1": goat, "2": rest_day, "3": wall_balls, "4": kukla, "5": tipps, "6": pov_doubles, "7": entspannt}
+# ---------- 8: Genie / VO2max (Vorlage: Radfahrer + Mourinho) ----------
+# Vorlage: 0–6,0 s Radfahrer mit Text → ersetzt durch Andrés Lauf-POV (eigenes iPhone-Video, SDR),
+# 6,0–9,75 s Mourinho-Clips mit „Genie: You still have 3 wishes left“ übernommen, Handles retuschiert.
+LOGO_GENIE = [(503, 325, 172, 92, 0, 9.05), (48, 692, 170, 100, 9.05, 99)]
+GENIE_SCHNITT, GENIE_ENDE = 6.0, 9.75
+
+
+def genie(tmp):
+    lauf = os.path.join(tmp, "genie_lauf.mp4")
+    subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-t", str(GENIE_SCHNITT + 0.1),
+                    "-i", os.path.join(VORLAGE, "andre_lauf_pov.mov"), "-vf",
+                    f"scale={W}:{H}:flags=lanczos,fps={FPS},{bb.GRADE},setsar=1,trim=duration={GENIE_SCHNITT},"
+                    "setpts=PTS-STARTPTS", "-an", *ENC, lauf], check=True)
+    mou = vorlage(tmp, 80, "genie.mp4", GENIE_SCHNITT, round(GENIE_ENDE - GENIE_SCHNITT, 3), LOGO_GENIE)
+    bild = Image.alpha_composite(block(["Genie: you have 3", "wishes"], INTER_SB, 64, 400, abstand=1.15),
+                                 block(["Me: I want to have a", "higher VO2 max than", "bro"], INTER_SB, 64, 720,
+                                       abstand=1.15))
+    fertig(tmp, NAME("8_genie_vo2max"), [(lauf, GENIE_SCHNITT), mou], [(bild, 0.0, GENIE_SCHNITT)], ton="genie.mp4")
+
+
+REELS = {"1": goat, "2": rest_day, "3": wall_balls, "4": kukla, "5": tipps, "6": pov_doubles, "7": entspannt, "8": genie}
 
 if __name__ == "__main__":
     os.makedirs(ZIEL, exist_ok=True)
