@@ -397,15 +397,15 @@ def athleten(tmp):
                 "laufen können..."],
                ["in a world", "of athletes", "who ignore", "an injury", "until they", "can't walk..."])
     texte = [(block(zeilen, INTER_B, 92, 915, abstand=2.84, farbe=GELB_HELL), 0.0, ATHLETEN_SCHNITT)]
-    if not EN:  # „Me fr:“ der Vorlage verwischen, „Ich so:“ drüber
+    if not EN:  # „Me fr:“ der Vorlage verwischen, „Ich:“ drüber
         weg = os.path.join(tmp, "vl90_de.mp4")
         subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", grafik[0], "-filter_complex",
-                        "[0]split[a][b];[b]crop=360:140:360:399,gblur=sigma=30,eq=brightness=-0.12,format=yuva444p,"
+                        "[0]split[a][b];[b]crop=360:140:360:399,gblur=sigma=30,eq=brightness=-0.42,format=yuva444p,"
                         "geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='255*min(1,min(min(X,W-X),min(Y,H-Y))/30)'[c];"
                         "[a][c]overlay=360:399,format=yuv420p",
                         "-an", *ENC, weg], check=True)
         grafik = (weg, d2)
-        texte.append((block(["Ich so:"], INTER_XBI, 84, 468), ATHLETEN_SCHNITT, ATHLETEN_ENDE))
+        texte.append((block(["Ich:"], INTER_XBI, 112, 464), ATHLETEN_SCHNITT, ATHLETEN_ENDE))
     fertig(tmp, NAME("9_world_of_athletes"), [(lauf, ATHLETEN_SCHNITT), grafik], texte, ton="athleten.mp4", look="hue=s=0,eq=contrast=1.08")
 
 

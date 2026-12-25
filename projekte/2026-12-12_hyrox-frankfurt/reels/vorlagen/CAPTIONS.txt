@@ -58,8 +58,8 @@ Caption (EN): Some wishes are free. This one you have to earn.
 
 9_world_of_athletes (7,1 s, deutsch) + 9_world_of_athletes_en (englisch) – Vorlage „in a world of athletes“
 Ablauf: du beim Laufen (Blick nach vorn, nicht in die Kamera), alles schwarz-weiß, Schrift gelb -> Original-Grafiken „einer gegen die Masse“
-DE-Text: in einer Welt voller Athleten, die Verletzungen ignorieren, bis sie nicht mehr laufen können... / Ich so:
-         („Me fr:“ der Vorlage verwischt, „Ich so:“ drüber)
+DE-Text: in einer Welt voller Athleten, die Verletzungen ignorieren, bis sie nicht mehr laufen können... / Ich:
+         („Me fr:“ der Vorlage verwischt, „Ich:“ drüber)
 EN-Text: in a world of athletes who ignore an injury until they can't walk... / Me fr:
 Ton: Song der Vorlage in Instagram drunterlegen („Audio verwenden“). _mit_originalton nur zum Prüfen.
 Caption (DE): Ein Ziehen ist kein Weltuntergang, aber auch kein Grund, es wochenlang wegzuignorieren. Früh abklären lassen und clever anpassen, statt durchziehen, bis gar nichts mehr geht. Markier den, der seit Wochen „geht schon“ sagt.
