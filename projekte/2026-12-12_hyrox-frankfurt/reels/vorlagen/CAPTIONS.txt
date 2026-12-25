@@ -48,8 +48,8 @@ Caption: „Ganz entspannt“ hat er gesagt. Markier deinen Trainingspartner.
 
 8_genie_vo2max (9,8 s, deutsch) + 8_genie_vo2max_en (englisch) – Vorlage „Genie: you have 3 wishes“
 Ablauf: dein Lauf-POV (0–6 s) mit Text -> Original-Mourinho-Clips
-DE-Text: Dschinni: Du hast 3 Wünsche frei / Ich: Ich will eine höhere VO2 max als Bro
-         danach: Dschinni: Du hast noch 3 Wünsche frei (englischer Originaltext darunter verwischt)
+DE-Text: Flaschengeist: Du hast 3 Wünsche frei / Ich: Ich will eine höhere VO2 max als Bro
+         danach: Flaschengeist: Du hast noch 3 Wünsche frei (englischer Originaltext darunter verwischt)
 EN-Text: Genie: you have 3 wishes / Me: I want to have a higher VO2 max than bro
 Ton: Song der Vorlage in Instagram drunterlegen („Audio verwenden“). _mit_originalton nur zum Prüfen.
 Caption (DE): Manche Wünsche sind umsonst. Den hier musst du dir erlaufen.
