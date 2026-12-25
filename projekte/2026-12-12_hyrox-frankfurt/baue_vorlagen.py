@@ -357,10 +357,21 @@ def genie(tmp):
                     f"scale={W}:{H}:flags=lanczos,fps={FPS},{bb.GRADE},setsar=1,trim=duration={GENIE_SCHNITT},"
                     "setpts=PTS-STARTPTS", "-an", *ENC, lauf], check=True)
     mou = vorlage(tmp, 80, "genie.mp4", GENIE_SCHNITT, round(GENIE_ENDE - GENIE_SCHNITT, 3), LOGO_GENIE)
-    bild = Image.alpha_composite(block(["Genie: you have 3", "wishes"], INTER_SB, 64, 400, abstand=1.15),
-                                 block(["Me: I want to have a", "higher VO2 max than", "bro"], INTER_SB, 64, 720,
-                                       abstand=1.15))
-    fertig(tmp, NAME("8_genie_vo2max"), [(lauf, GENIE_SCHNITT), mou], [(bild, 0.0, GENIE_SCHNITT)], ton="genie.mp4")
+    bild = Image.alpha_composite(
+        block(T(["Dschinni: Du hast", "3 Wünsche frei"], ["Genie: you have 3", "wishes"]), INTER_SB, 64, 400,
+              abstand=1.15),
+        block(T(["Ich: Ich will eine", "höhere VO2 max", "als Bro"], ["Me: I want to have a", "higher VO2 max than", "bro"]),
+              INTER_SB, 64, 720, abstand=1.15))
+    texte = [(bild, 0.0, GENIE_SCHNITT)]
+    if not EN:  # eingebrannten englischen Satz verwischen, deutschen drüberlegen
+        weg = os.path.join(tmp, "vl80_de.mp4")
+        subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", mou[0], "-filter_complex",
+                        "[0]split[a][b];[b]crop=900:96:90:422,gblur=sigma=18,eq=brightness=-0.06[c];"
+                        "[a][c]overlay=90:422", "-an", *ENC, weg], check=True)
+        mou = (weg, mou[1])
+        texte.append((block(["Dschinni: Du hast noch 3 Wünsche frei"], INTER_SB, 46, 468),
+                      GENIE_SCHNITT, GENIE_ENDE))
+    fertig(tmp, NAME("8_genie_vo2max"), [(lauf, GENIE_SCHNITT), mou], texte, ton="genie.mp4")
 
 
 REELS = {"1": goat, "2": rest_day, "3": wall_balls, "4": kukla, "5": tipps, "6": pov_doubles, "7": entspannt, "8": genie}
