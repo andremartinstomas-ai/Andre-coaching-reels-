@@ -65,3 +65,12 @@ Ton: Song der Vorlage in Instagram drunterlegen („Audio verwenden“). _mit_or
 Caption (DE): Ein Ziehen ist kein Weltuntergang, aber auch kein Grund, es wochenlang wegzuignorieren. Früh abklären lassen und clever anpassen, statt durchziehen, bis gar nichts mehr geht. Markier den, der seit Wochen „geht schon“ sagt.
 Caption (EN): A niggle isn't the end of the world, but it's no reason to ignore it for weeks either. Get it checked early and adjust smart instead of pushing through until nothing works. Tag the one who's been saying "it's fine" for weeks.
 #hyrox #running #sportsinjury #physio #laufen
+
+10_nicht_verletzt (8,2 s, deutsch) + 10_nicht_verletzt_en (englisch) – Vorlage „Bad news for my injury“
+Ablauf: komplett dein Lauf (Gesicht seitlich, dann Füße), gelbe Serifenschrift wie Vorlage
+DE-Text: Schlechte Nachricht für meine Verletzung: Ich hab beschlossen, ich bin nicht verletzt
+EN-Text: Bad news for my injury I've decided I'm not injured
+Ton: Song der Vorlage in Instagram drunterlegen („Audio verwenden“). _mit_originalton nur zum Prüfen.
+Caption (DE): Als Läufer: absolut nachvollziehbar. Als Physio: bitte nicht nachmachen. Wenn's länger als ein paar Tage zieht, lass es anschauen. Markier den, der das gerade macht.
+Caption (EN): As a runner: totally relatable. As a physio: please don't copy this. If it still bothers you after a few days, get it checked. Tag the one doing this right now.
+#running #laufen #sportsinjury #physio #hyrox

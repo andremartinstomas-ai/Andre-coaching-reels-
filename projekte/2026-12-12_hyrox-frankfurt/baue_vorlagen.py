@@ -409,7 +409,34 @@ def athleten(tmp):
     fertig(tmp, NAME("9_world_of_athletes"), [(lauf, ATHLETEN_SCHNITT), grafik], texte, ton="athleten.mp4", look="hue=s=0,eq=contrast=1.08")
 
 
-REELS = {"1": goat, "2": rest_day, "3": wall_balls, "4": kukla, "5": tipps, "6": pov_doubles, "7": entspannt, "8": genie, "9": athleten}
+# ---------- 10: „Bad news for my injury“ (Vorlage @corentincornille) ----------
+# Vorlage ist ein einziger Clip des Influencers (0–8,2 s, danach IG-Outro) → komplett durch Andrés Lauf ersetzt:
+# Gesicht seitlich (IMG_4472, ohne Kamerablick) + Füße (IMG_4474). Text: gelbe Serifenschrift wie Vorlage.
+SERIF_B = "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf"
+GELB_SERIF = (250, 196, 4, 255)
+VERLETZT_LAENGE = 8.2
+
+
+def handy(tmp, n, datei, a, d, z=1.0):
+    out = os.path.join(tmp, f"handy{n}.mp4")
+    subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-ss", str(a), "-t", str(d + 0.1),
+                    "-i", os.path.join(HIER, "story_roh", datei), "-vf",
+                    f"scale={int(W * z)}:{int(H * z)}:force_original_aspect_ratio=increase:flags=lanczos,"
+                    f"crop={W}:{H},fps={FPS},{bb.GRADE},setsar=1,trim=duration={d},setpts=PTS-STARTPTS",
+                    "-an", *ENC, out], check=True)
+    return out, d
+
+
+def nicht_verletzt(tmp):
+    a = handy(tmp, 100, "IMG_4472.mov", 1.6, 5.5)
+    b = handy(tmp, 101, "IMG_4474.mov", 0.5, round(VERLETZT_LAENGE - 5.5, 2))
+    zeilen = T(["Schlechte Nachricht für", "meine Verletzung: Ich hab", "beschlossen, ich bin", "nicht verletzt"],
+               ["Bad news for my", "injury I've decided", "I'm not injured"])
+    txt = block(zeilen, SERIF_B, 84, 1280, abstand=1.02, farbe=GELB_SERIF)
+    fertig(tmp, NAME("10_nicht_verletzt"), [a, b], [(txt, 0.0, VERLETZT_LAENGE)], ton="nicht_verletzt.mp4")
+
+
+REELS = {"1": goat, "2": rest_day, "3": wall_balls, "4": kukla, "5": tipps, "6": pov_doubles, "7": entspannt, "8": genie, "9": athleten, "10": nicht_verletzt}
 
 if __name__ == "__main__":
     os.makedirs(ZIEL, exist_ok=True)
