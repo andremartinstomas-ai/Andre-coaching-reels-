@@ -452,7 +452,110 @@ def nicht_verletzt(tmp):
     fertig(tmp, NAME("10_nicht_verletzt"), [a, b], [(txt, 0.0, VERLETZT_LAENGE)], ton="nicht_verletzt.mp4")
 
 
-REELS = {"1": goat, "2": rest_day, "3": wall_balls, "4": kukla, "5": tipps, "6": pov_doubles, "7": entspannt, "8": genie, "9": athleten, "10": nicht_verletzt}
+# ---------- 11: „Guess who's … in 2027?“ (Vorlage @joshualewthwaiteinger) ----------
+# 0–4,73 s Läufer mit Text → André (Lauf-Handyclips bzw. Hyrox), danach Original-Memes übernommen:
+# Katze „Is it you?“ (4,73–6,03), Katze „Is it me? ???“ (6,03–7,53), „Say it's usss?“ (7,53–10,0), dann IG-Outro.
+# 8 Ziele x 2 Varianten (normal / Bestform). DE: englische Meme-Texte verwischt und deutsch überschrieben.
+GUESS_SCHNITT, GUESS_ENDE = 4.733, 10.0
+LOGO_GUESS = [(448, 322, 250, 122, 0, 8.95), (18, 668, 240, 112, 8.75, 99)]
+GUESS_ZIELE = {  # key: (Clip, DE normal, DE Bestform, EN normal, EN Bestform)
+    "halbmarathon": (("handy", "IMG_4472.mov", 1.6),
+                     "Rate mal, wer 2027 einen Halbmarathon läuft?",
+                     "Rate mal, wer 2027 für einen Halbmarathon seine Bestform erreicht?",
+                     "Guess who’s running a half marathon in 2027?",
+                     "Guess who’s reaching peak form for a half marathon in 2027?"),
+    "5k_pb": (("handy", "IMG_4474.mov", 0.5),
+              "Rate mal, wer 2027 eine neue 5K-Bestzeit läuft?",
+              "Rate mal, wer 2027 für eine neue 5K-Bestzeit seine Bestform erreicht?",
+              "Guess who’s setting a new 5K PB in 2027?",
+              "Guess who’s reaching peak form for a new 5K PB in 2027?"),
+    "10k_pb": (("handy", "IMG_4472.mov", 2.4),
+               "Rate mal, wer 2027 eine neue 10K-Bestzeit läuft?",
+               "Rate mal, wer 2027 für eine neue 10K-Bestzeit seine Bestform erreicht?",
+               "Guess who’s setting a new 10K PB in 2027?",
+               "Guess who’s reaching peak form for a new 10K PB in 2027?"),
+    "marathon": (("handy", "IMG_4472.mov", 3.0),
+                 "Rate mal, wer 2027 einen Marathon läuft?",
+                 "Rate mal, wer 2027 für einen Marathon seine Bestform erreicht?",
+                 "Guess who’s running a marathon in 2027?",
+                 "Guess who’s reaching peak form for a marathon in 2027?"),
+    "hyrox_pro": (("hdr", "09 12 44", 6.9, (1.15, 1.3), ((0.5, 0.58), (0.47, 0.60))),
+                  "Rate mal, wer 2027 Hyrox Pro läuft?",
+                  "Rate mal, wer 2027 für Hyrox Pro seine Bestform erreicht?",
+                  "Guess who’s racing Hyrox Pro in 2027?",
+                  "Guess who’s reaching peak form for Hyrox Pro in 2027?"),
+    "hyrox_solo": (("hdr", "09 18 39", 0.6, (1.0, 1.08), ((0.5, 0.5), (0.55, 0.5))),
+                   "Rate mal, wer 2027 Hyrox Solo läuft?",
+                   "Rate mal, wer 2027 für Hyrox Solo seine Bestform erreicht?",
+                   "Guess who’s racing Hyrox Solo in 2027?",
+                   "Guess who’s reaching peak form for Hyrox Solo in 2027?"),
+    "hyrox_doubles": (("hdr", "10 05 02", 0.0, (1.0, 1.08), ((0.5, 0.5), (0.5, 0.5))),
+                      "Rate mal, wer 2027 Hyrox Doubles läuft?",
+                      "Rate mal, wer 2027 für Hyrox Doubles seine Bestform erreicht?",
+                      "Guess who’s racing Hyrox Doubles in 2027?",
+                      "Guess who’s reaching peak form for Hyrox Doubles in 2027?"),
+    "hyrox_mixed_doubles": (("hdr", "09 47 53", 17.2, (1.3, 1.45), ((0.58, 0.62), (0.52, 0.70))),
+                            "Rate mal, wer 2027 Hyrox Mixed Doubles läuft?",
+                            "Rate mal, wer 2027 für Hyrox Mixed Doubles seine Bestform erreicht?",
+                            "Guess who’s racing Hyrox Mixed Doubles in 2027?",
+                            "Guess who’s reaching peak form for Hyrox Mixed Doubles in 2027?"),
+}
+
+
+def umbrechen(text, font, gr, max_breite, stauchen=0.86, sperren=-2.0):
+    f = ImageFont.truetype(font, gr)
+    breite = lambda z: (sum(f.getlength(c) + sperren for c in z) - sperren) * stauchen
+    zeilen, akt = [], ""
+    for w in text.split():
+        probe = (akt + " " + w).strip()
+        if breite(probe) <= max_breite or not akt:
+            akt = probe
+        else:
+            zeilen.append(akt); akt = w
+    return zeilen + [akt]
+
+
+def _weich_ueberdecken(tmp, quelle, name, boxen):
+    """boxen: [(x, y, w, h, t0, t1)] in 1080er-Koordinaten → weich verwischt + abgedunkelt."""
+    fc, vor = ["[0]split=" + str(len(boxen) + 1) + "".join(f"[s{i}]" for i in range(len(boxen) + 1))], "[s0]"
+    for i, (x, y, w, h, t0, t1) in enumerate(boxen, 1):
+        fc.append(f"[s{i}]crop={w}:{h}:{x}:{y},gblur=sigma=30,eq=brightness=-0.12,format=yuva444p,"
+                  f"geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='255*min(1,min(min(X,W-X),min(Y,H-Y))/24)'[b{i}]")
+        fc.append(f"{vor}[b{i}]overlay={x}:{y}:enable='between(t,{t0},{t1})'[o{i}]"); vor = f"[o{i}]"
+    out = os.path.join(tmp, name)
+    subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", quelle, "-filter_complex",
+                    ";".join(fc) + f";{vor}format=yuv420p[v]", "-map", "[v]", "-an", *ENC, out], check=True)
+    return out
+
+
+def guess(tmp):
+    nur_ziel = next((a.split("=")[1].split(",") for a in sys.argv if a.startswith("ziel=")), list(GUESS_ZIELE))
+    d2 = round(GUESS_ENDE - GUESS_SCHNITT, 3)
+    memes, mlen = vorlage(tmp, 110, "guess_2027.mp4", GUESS_SCHNITT, d2, LOGO_GUESS)
+    meme_texte = []
+    if not EN:  # Zeiten relativ zum Meme-Clip (Start 4,733)
+        memes = _weich_ueberdecken(tmp, memes, "vl110_de.mp4",
+                                   [(335, 495, 410, 115, 0, 2.8), (165, 1165, 740, 140, 2.8, 99)])
+        weiss = (255, 255, 255, 255)
+        meme_texte = [(schmal(["Bist du’s?"], PLAYFAIR, 94, 555, 80, farbe=weiss), GUESS_SCHNITT, GUESS_SCHNITT + 1.3),
+                      (schmal(["Bin ich’s?"], PLAYFAIR, 94, 555, 80, farbe=weiss), GUESS_SCHNITT + 1.3, GUESS_SCHNITT + 2.8),
+                      (schmal(["Sag, dass wir’s sind?"], PLAYFAIR, 112, 1232, 100, farbe=GELB_SERIF),
+                       GUESS_SCHNITT + 2.8, GUESS_ENDE + 1)]
+    for n, (key, (clip, de1, de2, en1, en2)) in enumerate(GUESS_ZIELE.items()):
+        if key not in nur_ziel:
+            continue
+        if clip[0] == "handy":
+            teil1 = handy(tmp, 111, clip[1], clip[2], GUESS_SCHNITT)
+        else:
+            teil1 = seg(tmp, 111, clip[1], clip[2], GUESS_SCHNITT, clip[3], clip[4])
+        for variante, text in (("", T(de1, en1)), ("_bestform", T(de2, en2))):
+            zeilen = umbrechen(text, PLAYFAIR, 93, 900)
+            titel = schmal(zeilen, PLAYFAIR, 93, 1236, 86, farbe=GELB_SERIF)
+            fertig(tmp, NAME(f"11_guess_{key}{variante}"), [teil1, (memes, mlen)],
+                   [(titel, 0.0, GUESS_SCHNITT)] + meme_texte, ton="guess_2027.mp4")
+
+
+REELS = {"1": goat, "2": rest_day, "3": wall_balls, "4": kukla, "5": tipps, "6": pov_doubles, "7": entspannt, "8": genie, "9": athleten, "10": nicht_verletzt, "11": guess}
 
 if __name__ == "__main__":
     os.makedirs(ZIEL, exist_ok=True)
