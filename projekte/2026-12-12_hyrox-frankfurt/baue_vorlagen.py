@@ -457,7 +457,8 @@ def nicht_verletzt(tmp):
 # Katze „Is it you?“ (4,73–6,03), Katze „Is it me? ???“ (6,03–7,53), „Say it's usss?“ (7,53–10,0), dann IG-Outro.
 # 8 Ziele x 2 Varianten (normal / Bestform). DE: nur der eigene Teil deutsch, Memes bleiben im Original.
 GUESS_SCHNITT, GUESS_ENDE = 4.733, 10.0
-LOGO_GUESS = [(448, 322, 250, 122, 0, 8.95), (18, 668, 240, 112, 8.75, 99)]
+LOGO_GUESS = [(612, 320, 62, 52, 0, 8.95), (474, 386, 198, 26, 0, 8.95), (450, 412, 222, 30, 0, 8.95),
+              (18, 668, 240, 112, 8.75, 99)]  # Handle/Songzeile; „?“ der Memes bleibt frei
 GUESS_ZIELE = {  # key: (Clip, DE normal, DE Bestform, EN normal, EN Bestform)
     "halbmarathon": (("handy", "IMG_4472.mov", 1.6),
                      "Rate mal, wer 2027 einen Halbmarathon läuft?",
