@@ -455,7 +455,7 @@ def nicht_verletzt(tmp):
 # ---------- 11: „Guess who's … in 2027?“ (Vorlage @joshualewthwaiteinger) ----------
 # 0–4,73 s Läufer mit Text → André (Lauf-Handyclips bzw. Hyrox), danach Original-Memes übernommen:
 # Katze „Is it you?“ (4,73–6,03), Katze „Is it me? ???“ (6,03–7,53), „Say it's usss?“ (7,53–10,0), dann IG-Outro.
-# 8 Ziele x 2 Varianten (normal / Bestform). DE: englische Meme-Texte verwischt und deutsch überschrieben.
+# 8 Ziele x 2 Varianten (normal / Bestform). DE: nur der eigene Teil deutsch, Memes bleiben im Original.
 GUESS_SCHNITT, GUESS_ENDE = 4.733, 10.0
 LOGO_GUESS = [(448, 322, 250, 122, 0, 8.95), (18, 668, 240, 112, 8.75, 99)]
 GUESS_ZIELE = {  # key: (Clip, DE normal, DE Bestform, EN normal, EN Bestform)
@@ -533,7 +533,7 @@ def guess(tmp):
     d2 = round(GUESS_ENDE - GUESS_SCHNITT, 3)
     memes, mlen = vorlage(tmp, 110, "guess_2027.mp4", GUESS_SCHNITT, d2, LOGO_GUESS)
     meme_texte = []
-    if not EN:  # Zeiten relativ zum Meme-Clip (Start 4,733)
+    if False:  # André 26.12.: Memes auch in DE englisch lassen (Code bleibt für später)
         memes = _weich_ueberdecken(tmp, memes, "vl110_de.mp4",
                                    [(335, 495, 410, 115, 0, 2.8), (165, 1165, 740, 140, 2.8, 99)])
         weiss = (255, 255, 255, 255)
